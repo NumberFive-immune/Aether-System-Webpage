@@ -3,1190 +3,507 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Aether — Autonomous Lunar Dust Detection System</title>
+<title>Team MEKAH — Aether & Morpheus | NASA ORBIT</title>
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:wght@300;400;500;600&display=swap');
-
-  :root {
-    --bg: #060b14;
-    --surface: #0d1824;
-    --surface2: #132030;
-    --border: rgba(100,180,255,0.12);
-    --accent: #4db8ff;
-    --accent2: #00ffc8;
-    --accent3: #ff6b6b;
-    --accent4: #ffd166;
-    --text: #e8f4ff;
-    --text2: #8ab0cc;
-    --text3: #4a6b85;
-    --green: #00ffc8;
-    --red: #ff6b6b;
-    --purple: #a78bfa;
-    --amber: #ffd166;
-    --teal: #4db8ff;
-  }
-
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-
-  body {
-    font-family: 'DM Sans', sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    min-height: 100vh;
-    overflow-x: hidden;
-  }
-
-  /* STAR BACKGROUND */
-  body::before {
-    content: '';
-    position: fixed;
-    inset: 0;
-    background-image:
-      radial-gradient(1px 1px at 10% 20%, rgba(255,255,255,0.4) 0%, transparent 100%),
-      radial-gradient(1px 1px at 30% 60%, rgba(255,255,255,0.3) 0%, transparent 100%),
-      radial-gradient(1px 1px at 50% 10%, rgba(255,255,255,0.5) 0%, transparent 100%),
-      radial-gradient(1px 1px at 70% 40%, rgba(255,255,255,0.3) 0%, transparent 100%),
-      radial-gradient(1px 1px at 85% 80%, rgba(255,255,255,0.4) 0%, transparent 100%),
-      radial-gradient(1px 1px at 20% 85%, rgba(255,255,255,0.3) 0%, transparent 100%),
-      radial-gradient(1px 1px at 60% 70%, rgba(255,255,255,0.2) 0%, transparent 100%),
-      radial-gradient(1px 1px at 90% 15%, rgba(255,255,255,0.4) 0%, transparent 100%);
-    pointer-events: none;
-    z-index: 0;
-  }
-
-  /* HEADER */
-  header {
-    position: relative;
-    z-index: 10;
-    padding: 32px 40px 24px;
-    border-bottom: 1px solid var(--border);
-    background: linear-gradient(to bottom, rgba(6,11,20,0.95), rgba(13,24,36,0.8));
-    backdrop-filter: blur(20px);
-  }
-
-  .header-top {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 24px;
-    flex-wrap: wrap;
-  }
-
-  .logo-block { display: flex; align-items: center; gap: 16px; }
-
-  .logo-icon {
-    width: 48px; height: 48px;
-    border: 1.5px solid var(--accent);
-    border-radius: 12px;
-    display: flex; align-items: center; justify-content: center;
-    position: relative;
-    overflow: hidden;
-  }
-
-  .logo-icon::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(circle at center, rgba(77,184,255,0.2), transparent);
-  }
-
-  .logo-icon svg { width: 28px; height: 28px; }
-
-  .logo-text h1 {
-    font-family: 'Space Mono', monospace;
-    font-size: 22px;
-    font-weight: 700;
-    color: var(--text);
-    letter-spacing: -0.5px;
-  }
-
-  .logo-text p {
-    font-size: 12px;
-    color: var(--text3);
-    margin-top: 2px;
-    letter-spacing: 0.5px;
-    text-transform: uppercase;
-  }
-
-  .header-badges { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
-
-  .badge {
-    font-family: 'Space Mono', monospace;
-    font-size: 10px;
-    padding: 4px 10px;
-    border-radius: 4px;
-    border: 1px solid;
-    letter-spacing: 0.5px;
-  }
-
-  .badge-blue { border-color: rgba(77,184,255,0.4); color: var(--accent); background: rgba(77,184,255,0.08); }
-  .badge-green { border-color: rgba(0,255,200,0.4); color: var(--green); background: rgba(0,255,200,0.08); }
-  .badge-red { border-color: rgba(255,107,107,0.4); color: var(--red); background: rgba(255,107,107,0.08); }
-
-  /* NAV TABS */
-  .nav-tabs {
-    display: flex;
-    gap: 4px;
-    margin-top: 20px;
-    border-bottom: 1px solid var(--border);
-    overflow-x: auto;
-    padding-bottom: 0;
-  }
-
-  .tab {
-    font-size: 13px;
-    font-weight: 500;
-    padding: 10px 18px;
-    color: var(--text3);
-    cursor: pointer;
-    border-bottom: 2px solid transparent;
-    transition: all 0.2s;
-    white-space: nowrap;
-    border-radius: 6px 6px 0 0;
-  }
-
-  .tab:hover { color: var(--text2); background: rgba(77,184,255,0.05); }
-  .tab.active { color: var(--accent); border-bottom-color: var(--accent); }
-
-  /* MAIN LAYOUT */
-  main {
-    position: relative;
-    z-index: 5;
-    display: flex;
-    gap: 0;
-    height: calc(100vh - 160px);
-  }
-
-  /* ABOUT panel is full width scrollable */
-  #about-panel {
-    flex: 1;
-    overflow-y: auto;
-    padding: 32px 40px;
-    max-width: 1100px;
-    margin: 0 auto;
-    width: 100%;
-  }
-
-  /* FLOW PANEL */
-  #flow-panel {
-    flex: 1;
-    overflow-y: auto;
-    padding: 24px;
-    min-width: 0;
-  }
-
-  #flow-panel::-webkit-scrollbar { width: 4px; }
-  #flow-panel::-webkit-scrollbar-track { background: transparent; }
-  #flow-panel::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
-
-  /* DETAIL PANEL */
-  #detail-panel {
-    width: 320px;
-    border-left: 1px solid var(--border);
-    display: flex;
-    flex-direction: column;
-    background: rgba(13,24,36,0.6);
-    backdrop-filter: blur(10px);
-  }
-
-  .detail-header {
-    padding: 16px 20px;
-    border-bottom: 1px solid var(--border);
-  }
-
-  .detail-header h3 {
-    font-family: 'Space Mono', monospace;
-    font-size: 11px;
-    color: var(--text3);
-    letter-spacing: 1px;
-    text-transform: uppercase;
-  }
-
-  .detail-body {
-    flex: 1;
-    overflow-y: auto;
-    padding: 20px;
-  }
-
-  .detail-body::-webkit-scrollbar { width: 3px; }
-  .detail-body::-webkit-scrollbar-thumb { background: var(--border); }
-
-  .detail-empty {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    height: 100%;
-    gap: 12px;
-    text-align: center;
-  }
-
-  .detail-empty .pulse-ring {
-    width: 48px; height: 48px;
-    border: 1.5px solid var(--accent);
-    border-radius: 50%;
-    position: relative;
-    animation: pulse-ring 2s ease-in-out infinite;
-  }
-
-  @keyframes pulse-ring {
-    0%, 100% { opacity: 0.3; transform: scale(1); }
-    50% { opacity: 1; transform: scale(1.1); }
-  }
-
-  .detail-empty p { font-size: 13px; color: var(--text3); }
-
-  .detail-phase-tag {
-    font-family: 'Space Mono', monospace;
-    font-size: 10px;
-    padding: 3px 10px;
-    border-radius: 3px;
-    letter-spacing: 0.8px;
-    display: inline-block;
-    margin-bottom: 12px;
-  }
-
-  .detail-title {
-    font-size: 17px;
-    font-weight: 600;
-    color: var(--text);
-    margin-bottom: 12px;
-    line-height: 1.3;
-  }
-
-  .detail-desc {
-    font-size: 13px;
-    color: var(--text2);
-    line-height: 1.7;
-  }
-
-  .detail-desc p { margin-bottom: 10px; }
-  .detail-desc p:last-child { margin-bottom: 0; }
-
-  .detail-image {
-    width: 100%;
-    border-radius: 8px;
-    border: 1px solid var(--border);
-    margin: 14px 0;
-    overflow: hidden;
-    background: var(--surface2);
-  }
-
-  .detail-image-placeholder {
-    width: 100%;
-    height: 140px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-direction: column;
-    gap: 8px;
-    color: var(--text3);
-    font-size: 12px;
-  }
-
-  .detail-specs {
-    margin-top: 14px;
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    overflow: hidden;
-  }
-
-  .spec-row {
-    display: flex;
-    padding: 8px 12px;
-    border-bottom: 1px solid var(--border);
-    font-size: 12px;
-    gap: 8px;
-  }
-
-  .spec-row:last-child { border-bottom: none; }
-  .spec-key { color: var(--text3); min-width: 80px; flex-shrink: 0; }
-  .spec-val { color: var(--text2); }
-
-  .progress-section { margin-top: 16px; }
-  .progress-label { font-size: 11px; color: var(--text3); margin-bottom: 6px; display: flex; justify-content: space-between; }
-  .progress-track { height: 3px; background: var(--surface2); border-radius: 2px; overflow: hidden; }
-  .progress-fill { height: 100%; border-radius: 2px; transition: width 0.5s ease; }
-
-  /* SVG FLOW NODES */
-  .flow-node { cursor: pointer; transition: all 0.15s; }
-  .flow-node:hover { filter: brightness(1.15); }
-  .flow-node.selected .node-bg { stroke-width: 2; filter: drop-shadow(0 0 8px currentColor); }
-
-  /* OTHER PANELS */
-  .panel { display: none; overflow-y: auto; height: 100%; width: 100%; }
-  .panel.active { display: block; }
-
-  #flow-panel { display: none; height: 100%; }
-  #flow-panel.active { display: flex; flex: 1; min-width: 0; padding: 0; }
-
-  .flow-inner { flex: 1; overflow-y: auto; padding: 24px; min-width: 0; }
-
-  /* COMPONENTS GRID */
-  .components-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-    gap: 16px;
-    margin-top: 24px;
-  }
-
-  .component-card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 20px;
-    cursor: pointer;
-    transition: all 0.2s;
-    position: relative;
-    overflow: hidden;
-  }
-
-  .component-card::before {
-    content: '';
-    position: absolute;
-    top: 0; left: 0; right: 0;
-    height: 2px;
-    background: var(--card-color, var(--accent));
-    opacity: 0;
-    transition: opacity 0.2s;
-  }
-
-  .component-card:hover { border-color: rgba(77,184,255,0.3); transform: translateY(-2px); }
-  .component-card:hover::before { opacity: 1; }
-
-  .card-icon {
-    width: 36px; height: 36px;
-    border-radius: 8px;
-    display: flex; align-items: center; justify-content: center;
-    margin-bottom: 12px;
-    font-size: 18px;
-  }
-
-  .card-title { font-size: 15px; font-weight: 600; margin-bottom: 6px; }
-  .card-sub { font-size: 12px; color: var(--text3); line-height: 1.5; }
-  .card-tag {
-    margin-top: 12px;
-    font-family: 'Space Mono', monospace;
-    font-size: 10px;
-    padding: 2px 8px;
-    border-radius: 3px;
-    display: inline-block;
-  }
-
-  /* MODAL */
-  #modal-overlay {
-    display: none;
-    position: fixed;
-    inset: 0;
-    background: rgba(6,11,20,0.85);
-    z-index: 100;
-    backdrop-filter: blur(8px);
-    align-items: center;
-    justify-content: center;
-    padding: 24px;
-  }
-
-  #modal-overlay.open { display: flex; }
-
-  #modal {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    width: 100%;
-    max-width: 680px;
-    max-height: 85vh;
-    overflow-y: auto;
-    position: relative;
-  }
-
-  .modal-header {
-    padding: 24px 28px 16px;
-    border-bottom: 1px solid var(--border);
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 16px;
-    position: sticky;
-    top: 0;
-    background: var(--surface);
-    z-index: 2;
-    border-radius: 16px 16px 0 0;
-  }
-
-  .modal-close {
-    width: 32px; height: 32px;
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    background: transparent;
-    color: var(--text3);
-    cursor: pointer;
-    font-size: 18px;
-    display: flex; align-items: center; justify-content: center;
-    flex-shrink: 0;
-    transition: all 0.2s;
-  }
-
-  .modal-close:hover { color: var(--text); border-color: var(--text3); }
-
-  .modal-body { padding: 24px 28px; }
-
-  .modal-visual {
-    width: 100%;
-    height: 200px;
-    border-radius: 10px;
-    background: var(--surface2);
-    border: 1px solid var(--border);
-    margin-bottom: 20px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    overflow: hidden;
-    position: relative;
-  }
-
-  .modal-desc { font-size: 14px; color: var(--text2); line-height: 1.8; }
-  .modal-desc p { margin-bottom: 12px; }
-
-  .modal-specs {
-    margin-top: 20px;
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    overflow: hidden;
-  }
-
-  .modal-specs-title {
-    padding: 10px 16px;
-    background: var(--surface2);
-    font-family: 'Space Mono', monospace;
-    font-size: 10px;
-    color: var(--text3);
-    letter-spacing: 1px;
-    text-transform: uppercase;
-  }
-
-  .modal-spec-row {
-    display: flex;
-    padding: 10px 16px;
-    border-top: 1px solid var(--border);
-    font-size: 13px;
-    gap: 12px;
-  }
-
-  .modal-spec-key { color: var(--text3); width: 120px; flex-shrink: 0; }
-  .modal-spec-val { color: var(--text2); }
-
-  /* ABOUT PANEL */
-  #about-panel {
-    max-width: 1000px;
-    margin: 0 auto;
-  }
-
-  .about-hero {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    padding: 36px;
-    margin-bottom: 24px;
-    position: relative;
-    overflow: hidden;
-  }
-
-  .about-hero::before {
-    content: '';
-    position: absolute;
-    top: -60px; right: -60px;
-    width: 200px; height: 200px;
-    background: radial-gradient(circle, rgba(77,184,255,0.08), transparent 70%);
-    border-radius: 50%;
-    pointer-events: none;
-  }
-
-  .about-hero h2 {
-    font-family: 'Space Mono', monospace;
-    font-size: 28px;
-    font-weight: 700;
-    line-height: 1.2;
-  }
-
-  .about-hero h2 span { color: var(--accent); }
-
-  /* SCROLLBAR GLOBAL */
-  ::-webkit-scrollbar { width: 4px; height: 4px; }
-  ::-webkit-scrollbar-track { background: transparent; }
-  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
-
-  /* RESPONSIVE */
-  @media (max-width: 700px) {
-    #detail-panel { display: none; }
-    .components-grid { grid-template-columns: 1fr; }
-    header { padding: 20px; }
-  }
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --bg:#01030a;--card:#070e1c;--border:#152030;
+  --cyan:#00d4ff;--gold:#f5b800;--green:#00e896;
+  --red:#ff4455;--white:#eef4ff;--muted:#3d5a78;--text:#8aaac8;
+}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:'Segoe UI',Arial,sans-serif;font-size:15px;line-height:1.7;overflow-x:hidden;}
+#space{position:fixed;inset:0;z-index:0;pointer-events:none;}
+nav{position:fixed;top:0;left:0;right:0;z-index:300;padding:0 2.5rem;height:54px;display:flex;align-items:center;justify-content:space-between;background:rgba(1,3,10,0.9);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);}
+.brand{font-size:12px;font-weight:800;letter-spacing:0.28em;color:var(--cyan);text-decoration:none;text-transform:uppercase;}
+.nav-links{display:flex;gap:2rem;list-style:none;}
+.nav-links a{font-size:11px;color:var(--muted);text-decoration:none;letter-spacing:0.18em;text-transform:uppercase;transition:color 0.2s;}
+.nav-links a:hover{color:var(--cyan);}
+#hero{position:relative;z-index:1;min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:8rem 2rem 5rem;}
+.badge{font-size:10px;letter-spacing:0.4em;color:var(--cyan);text-transform:uppercase;margin-bottom:2.5rem;border:1px solid rgba(0,212,255,0.25);padding:0.45rem 1.4rem;border-radius:20px;background:rgba(0,212,255,0.06);display:inline-block;}
+.h-name{font-size:clamp(3.5rem,10vw,8rem);font-weight:900;letter-spacing:0.1em;line-height:0.95;color:var(--white);text-shadow:0 0 80px rgba(0,212,255,0.4);margin-bottom:0.4rem;}
+.h-name .a{color:var(--cyan);}
+.h-amp{font-size:clamp(1rem,2vw,1.3rem);color:var(--muted);letter-spacing:0.5em;text-transform:uppercase;margin:0.8rem 0;}
+.h-name2{font-size:clamp(2.5rem,7vw,6rem);font-weight:900;letter-spacing:0.1em;line-height:0.95;color:var(--white);text-shadow:0 0 80px rgba(245,184,0,0.35);margin-bottom:3rem;}
+.h-name2 .m{color:var(--gold);}
+.h-sub{font-size:15px;color:var(--text);max-width:500px;line-height:1.8;margin-bottom:1.5rem;}
+.h-team{font-size:11px;letter-spacing:0.18em;color:var(--muted);text-transform:uppercase;}
+.h-team b{color:var(--white);}
+.scroll-hint{position:absolute;bottom:2.5rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:7px;animation:bob 2.2s ease-in-out infinite;}
+.scroll-hint span{font-size:9px;letter-spacing:0.3em;color:var(--muted);text-transform:uppercase;}
+.sh-line{width:1px;height:36px;background:linear-gradient(to bottom,var(--cyan),transparent);}
+@keyframes bob{0%,100%{transform:translateX(-50%) translateY(0);}50%{transform:translateX(-50%) translateY(9px);}}
+.sec{position:relative;z-index:1;}
+.w{max-width:1040px;margin:0 auto;padding:5.5rem 2rem;}
+hr.div{border:none;border-top:1px solid var(--border);position:relative;z-index:1;}
+.fade{opacity:0;transform:translateY(26px);transition:opacity 0.65s ease,transform 0.65s ease;}
+.fade.in{opacity:1;transform:none;}
+.d1{transition-delay:.07s;}.d2{transition-delay:.14s;}.d3{transition-delay:.21s;}.d4{transition-delay:.28s;}
+.label{display:inline-block;font-size:11px;font-weight:700;letter-spacing:0.28em;text-transform:uppercase;padding:0.35rem 1rem;border-radius:4px;margin-bottom:1.2rem;}
+.label.a{background:rgba(0,212,255,0.1);color:var(--cyan);border:1px solid rgba(0,212,255,0.2);}
+.label.m{background:rgba(245,184,0,0.1);color:var(--gold);border:1px solid rgba(245,184,0,0.2);}
+.label.b{background:rgba(255,255,255,0.06);color:var(--white);border:1px solid var(--border);}
+.sec-title{font-size:clamp(1.8rem,3.8vw,2.8rem);font-weight:800;color:var(--white);line-height:1.15;margin-bottom:0.8rem;letter-spacing:-0.01em;}
+.sec-sub{font-size:15px;color:var(--text);max-width:580px;line-height:1.8;}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:2px;margin-top:3rem;}
+.sc{padding:2.2rem;background:var(--card);border:1px solid var(--border);}
+.sc:first-child{border-radius:12px 0 0 12px;}
+.sc:last-child{border-radius:0 12px 12px 0;}
+.sc-label{font-size:12px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;margin-bottom:0.6rem;}
+.sc-label.c{color:var(--cyan);}
+.sc-label.g{color:var(--gold);}
+.sc-title{font-size:1.2rem;font-weight:700;color:var(--white);margin-bottom:0.8rem;}
+.sc p{font-size:14px;color:var(--text);line-height:1.75;}
+.phases{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-top:2.5rem;border:1px solid var(--border);border-radius:12px;overflow:hidden;}
+.ph{padding:2rem 1.6rem;background:var(--card);border-right:1px solid var(--border);}
+.ph:last-child{border-right:none;}
+.ph-num{font-size:11px;font-weight:700;letter-spacing:0.28em;color:var(--cyan);text-transform:uppercase;margin-bottom:0.5rem;}
+.ph-name{font-size:1.15rem;font-weight:700;color:var(--white);margin-bottom:0.8rem;}
+.ph-desc{font-size:13.5px;color:var(--text);line-height:1.75;margin-bottom:1rem;}
+.pills{display:flex;flex-wrap:wrap;gap:0.4rem;}
+.pill{font-size:10px;letter-spacing:0.1em;text-transform:uppercase;padding:0.25rem 0.65rem;border-radius:4px;}
+.pill.c{background:rgba(0,212,255,0.1);color:var(--cyan);}
+.pill.g{background:rgba(245,184,0,0.1);color:var(--gold);}
+.pill.w{background:rgba(255,255,255,0.06);color:var(--white);}
+.ctable{width:100%;border-collapse:collapse;margin-top:2rem;}
+.ctable th{font-size:12px;letter-spacing:0.18em;text-transform:uppercase;color:var(--muted);padding:0.9rem 1.2rem;border-bottom:1px solid var(--border);text-align:left;}
+.ctable td{font-size:14px;padding:0.9rem 1.2rem;border-bottom:1px solid rgba(21,32,48,0.6);vertical-align:middle;}
+.ctable tr:last-child td{border-bottom:none;}
+.ctable tr:hover td{background:rgba(255,255,255,0.02);}
+.cl{font-weight:800;font-size:1.25rem;}
+.cl.g{color:var(--green);}
+.cl.r{color:var(--red);}
+.cl.y{color:var(--gold);}
+.ca.g{color:var(--green);}
+.ca.r{color:var(--red);}
+.ca.y{color:var(--gold);}
+.modes{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-top:2.5rem;}
+.mode{padding:1.8rem;background:var(--card);border:1px solid var(--border);border-radius:10px;border-top:3px solid var(--gold);}
+.mode-time{font-size:12px;font-weight:700;letter-spacing:0.18em;color:var(--gold);text-transform:uppercase;margin-bottom:0.5rem;}
+.mode-name{font-size:1.1rem;font-weight:700;color:var(--white);margin-bottom:1rem;}
+.mode-list{list-style:none;display:flex;flex-direction:column;gap:0.45rem;}
+.mode-list li{font-size:13.5px;color:var(--text);display:flex;align-items:flex-start;gap:0.5rem;line-height:1.6;}
+.mode-list li::before{content:'';width:5px;height:5px;border-radius:50%;background:var(--gold);flex-shrink:0;margin-top:7px;}
+.mode-list li.contact::before{background:var(--cyan);}
+.mode-list li.opt::before{background:var(--muted);}
+.adv-note{background:rgba(0,212,255,0.05);border:1px solid rgba(0,212,255,0.15);border-radius:8px;padding:1.1rem 1.5rem;font-size:14px;color:var(--text);margin-top:1.2rem;}
+.adv-note strong{color:var(--cyan);}
+.outputs{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-top:1.5rem;}
+.out{padding:1.6rem;border-radius:10px;border:1px solid;}
+.out.ok{background:rgba(0,232,150,0.05);border-color:rgba(0,232,150,0.2);}
+.out.warn{background:rgba(245,184,0,0.05);border-color:rgba(245,184,0,0.2);}
+.out.alert{background:rgba(255,68,85,0.05);border-color:rgba(255,68,85,0.2);}
+.out-state{font-size:12px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;margin-bottom:0.7rem;}
+.out-state.ok{color:var(--green);}
+.out-state.warn{color:var(--gold);}
+.out-state.alert{color:var(--red);}
+.out p{font-size:13.5px;color:var(--text);line-height:1.7;}
+.int-box{display:grid;grid-template-columns:1fr 60px 1fr;align-items:center;margin-top:2.5rem;background:var(--card);border:1px solid var(--border);border-radius:12px;overflow:hidden;}
+.int-sys{padding:2.2rem;text-align:center;}
+.int-name{font-size:1.7rem;font-weight:900;letter-spacing:0.15em;margin-bottom:0.5rem;}
+.int-name.a{color:var(--cyan);}
+.int-name.m{color:var(--gold);}
+.int-q{font-size:13.5px;color:var(--muted);}
+.int-q strong{color:var(--white);font-size:15px;}
+.int-plus{text-align:center;font-size:1.8rem;color:var(--border);}
+.int-footer{grid-column:1/-1;border-top:1px solid var(--border);padding:2rem;text-align:center;font-size:14px;color:var(--text);line-height:1.85;}
+.int-footer strong{color:var(--white);}
+footer{position:relative;z-index:1;padding:3.5rem 2rem;text-align:center;border-top:1px solid var(--border);}
+.ft{font-size:1.1rem;font-weight:700;color:var(--white);margin-bottom:0.4rem;}
+.fs{font-size:10px;letter-spacing:0.2em;color:var(--muted);text-transform:uppercase;}
+.fl{width:28px;height:1px;background:var(--border);margin:1.3rem auto;}
+.fn{font-size:12px;color:var(--muted);line-height:1.9;}
+@media(max-width:760px){
+  .nav-links{display:none;}
+  .split,.phases,.modes,.int-box,.outputs{grid-template-columns:1fr;}
+  .int-plus{display:none;}
+  .ph{border-right:none;border-bottom:1px solid var(--border);}
+  .ph:last-child{border-bottom:none;}
+  .int-box{grid-template-columns:1fr;}
+}
 </style>
 </head>
 <body>
+<canvas id="space"></canvas>
 
-<header>
-  <div class="header-top">
-    <div class="logo-block">
-      <div class="logo-icon">
-        <svg viewBox="0 0 28 28" fill="none">
-          <circle cx="14" cy="14" r="10" stroke="#4db8ff" stroke-width="1.2"/>
-          <circle cx="14" cy="14" r="4" fill="#4db8ff" opacity="0.6"/>
-          <line x1="14" y1="4" x2="14" y2="2" stroke="#4db8ff" stroke-width="1.5" stroke-linecap="round"/>
-          <line x1="14" y1="26" x2="14" y2="24" stroke="#4db8ff" stroke-width="1.5" stroke-linecap="round"/>
-          <line x1="4" y1="14" x2="2" y2="14" stroke="#4db8ff" stroke-width="1.5" stroke-linecap="round"/>
-          <line x1="26" y1="14" x2="24" y2="14" stroke="#4db8ff" stroke-width="1.5" stroke-linecap="round"/>
-        </svg>
-      </div>
-      <div class="logo-text">
-        <h1>AETHER</h1>
-        <p>Autonomous Lunar Dust Detection &amp; Verification System</p>
-      </div>
+<nav>
+  <a href="#hero" class="brand">MEKAH · NASA ORBIT</a>
+  <ul class="nav-links">
+    <li><a href="#overview">Problem</a></li>
+    <li><a href="#aether">Aether</a></li>
+    <li><a href="#morpheus">Morpheus</a></li>
+    <li><a href="#integration">Integration</a></li>
+  </ul>
+</nav>
+
+<section id="hero">
+  <div class="badge">NASA ORBIT Competition · Santa Ana College · Track 2: ORBIT Space · SF21</div>
+  <div class="h-name"><span class="a">AETHER</span></div>
+  <div class="h-amp">&amp;</div>
+  <div class="h-name2"><span class="m">MORPHEUS</span></div>
+  <p class="h-sub">Two integrated systems that verify the environment and the crew before any astronaut removes their helmet after an EVA on the lunar surface.</p>
+  <div class="h-team"><b>Team MEKAH</b> &nbsp;·&nbsp; Ken · Michael · Arthur · Anthony · My Le</div>
+  <div class="scroll-hint"><span>Scroll</span><div class="sh-line"></div></div>
+</section>
+
+<hr class="div">
+
+<section id="overview" class="sec">
+  <div class="w">
+    <div class="fade">
+      <div class="label b">The Problem</div>
+      <h2 class="sec-title">One critical moment —<br>two unanswered questions</h2>
+      <p class="sec-sub">After every EVA, the astronaut re-enters the airlock. Before the helmet comes off, two things must be confirmed. Right now, no system verifies either.</p>
     </div>
-    <div style="text-align:right">
-      <div style="font-family:'Space Mono',monospace;font-size:16px;font-weight:700;color:var(--accent);letter-spacing:0.5px">Team MEKAH</div>
-      <div style="font-size:14px;color:var(--text2);margin-top:4px">Santa Ana College</div>
+    <div class="split">
+      <div class="sc fade d1">
+        <div class="sc-label c">Aether — Environmental</div>
+        <div class="sc-title">Is the airlock safe?</div>
+        <p>Lunar dust is chemically reactive and reaches deep lung tissue. No system currently confirms whether detected particles are actually regolith — or that the airlock is truly clear before helmet removal.</p>
+      </div>
+      <div class="sc fade d2">
+        <div class="sc-label g">Morpheus — Human</div>
+        <div class="sc-title">Is the crew member ready?</div>
+        <p>A clean airlock does not mean a ready astronaut. Fatigue and cognitive degradation after a hard EVA are often not self-detectable. No structured post-EVA health check currently exists in operations.</p>
+      </div>
     </div>
   </div>
+</section>
 
-  <nav class="nav-tabs">
-    <div class="tab active" data-tab="components">Components</div>
-    <div class="tab" data-tab="conditions">5 Conditions</div>
-    <div class="tab" data-tab="flow">System Flow</div>
-  </nav>
-</header>
+<hr class="div">
 
-<main>
-
-  <!-- ===== ABOUT PANEL (hidden - kept for reference) ===== -->
-  <div class="panel" id="about-panel" style="display:none">
-
-    <!-- Hero banner — full width -->
-    <div class="about-hero" style="margin-bottom:28px">
-      <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:32px;flex-wrap:wrap">
-        <div style="flex:1;min-width:280px">
-          <h2>From Detection<br>to <span>Certainty</span></h2>
-          <p style="margin-top:16px">Aether is the first proposed system capable of <strong style="color:var(--accent)">chemically confirming</strong> whether lunar regolith is present on an astronaut's suit — and whether decontamination has actually worked — before crew helmet removal is attempted.</p>
-          <p style="margin-top:12px">Unlike every competing system that focuses on physical dust removal, Aether answers the question those systems cannot: <em style="color:var(--text)">"Is this contamination actually lunar regolith?"</em> The cleaning is what the astronaut does. Knowing whether it worked is what Aether does.</p>
-          <div style="margin-top:20px;padding-top:20px;border-top:1px solid var(--border);font-size:12px;color:var(--text3)">
-            <span style="color:var(--accent);font-family:'Space Mono',monospace;font-size:11px">Team MEKAH</span>
-            &nbsp;·&nbsp; Santa Ana College &nbsp;·&nbsp; NASA Artemis Foundation Surface Habitat
-          </div>
-        </div>
-        <!-- Right side: context graphic -->
-        <div style="flex-shrink:0;width:220px">
-          <div style="background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:20px;text-align:center">
-            <svg width="100%" viewBox="0 0 180 160" fill="none">
-              <!-- Airlock circle -->
-              <circle cx="90" cy="80" r="70" stroke="#4a6b85" stroke-width="1" stroke-dasharray="4 3"/>
-              <!-- Astronaut silhouette -->
-              <circle cx="90" cy="62" r="16" stroke="#8ab0cc" stroke-width="1.2"/>
-              <rect x="78" y="78" width="24" height="34" rx="8" stroke="#8ab0cc" stroke-width="1.2"/>
-              <rect x="80" y="110" width="8" height="18" rx="3" stroke="#8ab0cc" stroke-width="1"/>
-              <rect x="92" y="110" width="8" height="18" rx="3" stroke="#8ab0cc" stroke-width="1"/>
-              <!-- Pod above -->
-              <rect x="74" y="20" width="32" height="18" rx="4" fill="#0d2535" stroke="#4db8ff" stroke-width="1"/>
-              <text x="90" y="32" text-anchor="middle" font-size="8" fill="#4db8ff" font-family="Space Mono">POD</text>
-              <!-- Rotation arc -->
-              <path d="M58 80 A32 32 0 0 1 122 80" stroke="#4db8ff" stroke-width="0.8" stroke-dasharray="3 2" fill="none"/>
-              <polygon points="122,80 126,74 128,82" fill="#4db8ff" opacity="0.6"/>
-              <!-- Three supporters -->
-              <rect x="14" y="54" width="18" height="28" rx="3" fill="#0a2318" stroke="#1D9E75" stroke-width="0.8"/>
-              <text x="23" y="71" text-anchor="middle" font-size="6" fill="#00ffc8" font-family="Space Mono">S1</text>
-              <rect x="148" y="54" width="18" height="28" rx="3" fill="#0a2318" stroke="#1D9E75" stroke-width="0.8"/>
-              <text x="157" y="71" text-anchor="middle" font-size="6" fill="#00ffc8" font-family="Space Mono">S2</text>
-              <rect x="74" y="134" width="32" height="20" rx="3" fill="#0a2318" stroke="#1D9E75" stroke-width="0.8"/>
-              <text x="90" y="147" text-anchor="middle" font-size="6" fill="#00ffc8" font-family="Space Mono">S3</text>
-              <!-- Raman beam -->
-              <line x1="90" y1="38" x2="90" y2="62" stroke="#a78bfa" stroke-width="0.8" stroke-dasharray="2 2"/>
-              <circle cx="90" cy="63" r="2" fill="#a78bfa" opacity="0.8"/>
-            </svg>
-            <div style="font-size:10px;color:var(--text3);margin-top:8px;font-family:'Space Mono',monospace">Airlock top view — 4m diameter</div>
-          </div>
+<section id="aether" class="sec">
+  <div class="w">
+    <div class="fade">
+      <div class="label a">Aether</div>
+      <h2 class="sec-title">3-Phase Detection Pipeline</h2>
+      <p class="sec-sub">Activates automatically when the astronaut enters the airlock. Sensor pod descends from the ceiling and rotates. Three Supporter units filter the air simultaneously. No manual input required.</p>
+    </div>
+    <div class="phases">
+      <div class="ph fade d1">
+        <div class="ph-num">Phase 1</div>
+        <div class="ph-name">Air Monitoring</div>
+        <p class="ph-desc">Pod descends while rotating. POPS samples particle concentration at every height. VOC and humidity sensors detect chemical signatures of regolith. Supporter units filter the air through EDS → magnet → HEPA simultaneously. If all clear → crew proceeds. If elevated → Phase 2 activates.</p>
+        <div class="pills">
+          <span class="pill c">POPS</span><span class="pill c">VOC</span><span class="pill c">Humidity</span><span class="pill c">EDS + HEPA</span>
         </div>
       </div>
-    </div>
-
-    <!-- Two column layout below hero -->
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px">
-
-      <!-- What Aether does -->
-      <div style="background:var(--surface);border:1px solid rgba(0,255,200,0.15);border-radius:12px;padding:22px">
-        <div style="font-family:'Space Mono',monospace;font-size:10px;color:var(--green);letter-spacing:1px;text-transform:uppercase;margin-bottom:14px">Aether does</div>
-        <div style="display:flex;flex-direction:column;gap:10px">
-          <div style="display:flex;gap:10px;align-items:flex-start">
-            <span style="color:var(--green);margin-top:1px;flex-shrink:0">✓</span>
-            <div>
-              <div style="font-size:13px;font-weight:500;color:var(--text)">Detect dust presence in airlock air</div>
-              <div style="font-size:12px;color:var(--text3);margin-top:2px">POPS particle counter sampling continuously during pod descent</div>
-            </div>
-          </div>
-          <div style="display:flex;gap:10px;align-items:flex-start">
-            <span style="color:var(--green);margin-top:1px;flex-shrink:0">✓</span>
-            <div>
-              <div style="font-size:13px;font-weight:500;color:var(--text)">Map contamination hotspots on suit</div>
-              <div style="font-size:12px;color:var(--text3);margin-top:2px">RGB camera + LIDAR + thermal — 2 of 3 must agree before flagging</div>
-            </div>
-          </div>
-          <div style="display:flex;gap:10px;align-items:flex-start">
-            <span style="color:var(--green);margin-top:1px;flex-shrink:0">✓</span>
-            <div>
-              <div style="font-size:13px;font-weight:500;color:var(--text)">Chemically identify lunar regolith</div>
-              <div style="font-size:12px;color:var(--text3);margin-top:2px">Raman spectrometer confirms mineral fingerprint — olivine, pyroxene, ilmenite</div>
-            </div>
-          </div>
-          <div style="display:flex;gap:10px;align-items:flex-start">
-            <span style="color:var(--green);margin-top:1px;flex-shrink:0">✓</span>
-            <div>
-              <div style="font-size:13px;font-weight:500;color:var(--text)">Verify decontamination worked</div>
-              <div style="font-size:12px;color:var(--text3);margin-top:2px">Auto re-scan after POPS clears — Raman re-fires at original coordinates</div>
-            </div>
-          </div>
-          <div style="display:flex;gap:10px;align-items:flex-start">
-            <span style="color:var(--green);margin-top:1px;flex-shrink:0">✓</span>
-            <div>
-              <div style="font-size:13px;font-weight:500;color:var(--text)">Tell crew when helmet removal is safe</div>
-              <div style="font-size:12px;color:var(--text3);margin-top:2px">Condition E — both POPS and Raman confirm clean simultaneously</div>
-            </div>
-          </div>
+      <div class="ph fade d2">
+        <div class="ph-num">Phase 2</div>
+        <div class="ph-name">360° Surface Scan</div>
+        <p class="ph-desc">Three optical sensors on the pod scan the full suit simultaneously. RGB Camera detects visual changes vs baseline. LIDAR + SLAM builds a 3D point cloud and stores exact anomaly coordinates. Thermal camera detects friction heat in suit joints. Two of three must agree before an anomaly is confirmed.</p>
+        <div class="pills">
+          <span class="pill w">RGB Camera</span><span class="pill w">LIDAR + SLAM</span><span class="pill w">Thermal</span>
         </div>
       </div>
-
-      <!-- What Aether does NOT do -->
-      <div style="background:var(--surface);border:1px solid rgba(255,107,107,0.15);border-radius:12px;padding:22px">
-        <div style="font-family:'Space Mono',monospace;font-size:10px;color:var(--red);letter-spacing:1px;text-transform:uppercase;margin-bottom:14px">Aether does not</div>
-        <div style="display:flex;flex-direction:column;gap:10px">
-          <div style="display:flex;gap:10px;align-items:flex-start">
-            <span style="color:var(--red);margin-top:1px;flex-shrink:0">✗</span>
-            <div>
-              <div style="font-size:13px;font-weight:500;color:var(--text)">Clean the suit</div>
-              <div style="font-size:12px;color:var(--text3);margin-top:2px">Crew follows established NASA post-EVA decontamination procedures — Aether verifies the result</div>
-            </div>
-          </div>
-          <div style="display:flex;gap:10px;align-items:flex-start">
-            <span style="color:var(--red);margin-top:1px;flex-shrink:0">✗</span>
-            <div>
-              <div style="font-size:13px;font-weight:500;color:var(--text)">Replace NASA post-EVA protocol</div>
-              <div style="font-size:12px;color:var(--text3);margin-top:2px">Aether guides where to clean — the protocol itself remains unchanged</div>
-            </div>
-          </div>
-          <div style="display:flex;gap:10px;align-items:flex-start">
-            <span style="color:var(--red);margin-top:1px;flex-shrink:0">✗</span>
-            <div>
-              <div style="font-size:13px;font-weight:500;color:var(--text)">Replace ECLSS air management</div>
-              <div style="font-size:12px;color:var(--text3);margin-top:2px">Aether triggers ECLSS enhanced mode — it does not duplicate or override it</div>
-            </div>
-          </div>
-          <div style="display:flex;gap:10px;align-items:flex-start">
-            <span style="color:var(--red);margin-top:1px;flex-shrink:0">✗</span>
-            <div>
-              <div style="font-size:13px;font-weight:500;color:var(--text)">Guarantee zero dust contamination</div>
-              <div style="font-size:12px;color:var(--text3);margin-top:2px">Aether provides chemical certainty at or below NASA-STD-3001 limits — not an absolute zero claim</div>
-            </div>
-          </div>
-          <div style="display:flex;gap:10px;align-items:flex-start">
-            <span style="color:var(--red);margin-top:1px;flex-shrink:0">✗</span>
-            <div>
-              <div style="font-size:13px;font-weight:500;color:var(--text)">Operate in isolation from NASA</div>
-              <div style="font-size:12px;color:var(--text3);margin-top:2px">Designed to interface with ECLSS and mission control — a layer added to existing infrastructure</div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-    </div>
-
-    <!-- Why Aether exists — context paragraph -->
-    <div style="background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:22px">
-      <div style="font-family:'Space Mono',monospace;font-size:10px;color:var(--text3);letter-spacing:1px;text-transform:uppercase;margin-bottom:12px">The gap Aether fills</div>
-      <p style="font-size:14px;color:var(--text2);line-height:1.8;margin-bottom:10px">All existing student and NASA-funded lunar dust proposals address <strong style="color:var(--text)">physical removal</strong>. None address <strong style="color:var(--text)">chemical verification</strong>. When an astronaut wipes dust off their suit, no current system can confirm whether what they wiped was actually lunar regolith — or whether any remains embedded in the suit fabric.</p>
-      <p style="font-size:14px;color:var(--text2);line-height:1.8">Aether is the missing verification layer. By combining targeted contamination mapping with Raman spectroscopic confirmation, it provides a chemical pass/fail determination before the crew transitions from the airlock to the pressurized habitat — the moment of highest contamination risk for the entire mission.</p>
-    </div>
-
-  </div>
-
-  <!-- ===== FLOW PANEL ===== -->
-  <div id="flow-panel" class="panel">
-    <div class="flow-inner">
-      <svg id="flow-svg" width="100%" viewBox="0 0 500 1380" style="display:block;max-width:520px;margin:0 auto">
-        <defs>
-          <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
-            <path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-          </marker>
-        </defs>
-
-        <!-- Entry -->
-        <g class="flow-node" data-node="entry">
-          <rect class="node-bg" x="60" y="10" width="380" height="52" rx="8" fill="#132030" stroke="#4a6b85" stroke-width="1"/>
-          <text font-size="12" font-weight="600" x="250" y="30" text-anchor="middle" dominant-baseline="central" fill="#e8f4ff">Astronaut returns from moonwalk</text>
-          <text font-size="10" x="250" y="50" text-anchor="middle" dominant-baseline="central" fill="#8ab0cc">Enters airlock — repressurization begins — Supporters active</text>
-        </g>
-        <line x1="250" y1="62" x2="250" y2="82" stroke="#4a6b85" stroke-width="1.2" marker-end="url(#arr)"/>
-
-        <!-- Phase 1 header -->
-        <rect x="60" y="82" width="380" height="22" rx="4" fill="#0d2535" stroke="#1a4060" stroke-width="0.8"/>
-        <text font-size="10" x="250" y="93" text-anchor="middle" dominant-baseline="central" fill="#4db8ff" font-family="Space Mono, monospace">PHASE 1 — continuous air monitoring during descent</text>
-
-        <!-- Phase 1 nodes — POPS and Env sensors side by side -->
-        <g class="flow-node" data-node="pops-descent">
-          <rect class="node-bg" x="60" y="110" width="176" height="64" rx="6" fill="#0a2318" stroke="#1D9E75" stroke-width="1"/>
-          <text font-size="11" font-weight="600" x="148" y="130" text-anchor="middle" dominant-baseline="central" fill="#00ffc8">Pod descends + rotates</text>
-          <text font-size="10" x="148" y="148" text-anchor="middle" dominant-baseline="central" fill="#5DCAA5">POPS samples air</text>
-          <text font-size="10" x="148" y="163" text-anchor="middle" dominant-baseline="central" fill="#5DCAA5">at every height level</text>
-        </g>
-
-        <g class="flow-node" data-node="voc-humidity">
-          <rect class="node-bg" x="248" y="110" width="192" height="64" rx="6" fill="#0a2318" stroke="#1D9E75" stroke-width="1"/>
-          <text font-size="11" font-weight="600" x="344" y="130" text-anchor="middle" dominant-baseline="central" fill="#00ffc8">Environmental sensors</text>
-          <text font-size="10" x="344" y="148" text-anchor="middle" dominant-baseline="central" fill="#5DCAA5">VOC — chemical reaction flag</text>
-          <text font-size="10" x="344" y="163" text-anchor="middle" dominant-baseline="central" fill="#5DCAA5">Humidity — moisture change</text>
-        </g>
-
-        <line x1="148" y1="174" x2="148" y2="194" stroke="#1D9E75" stroke-width="1"/>
-        <line x1="344" y1="174" x2="344" y2="194" stroke="#1D9E75" stroke-width="1"/>
-        <line x1="148" y1="194" x2="344" y2="194" stroke="#1D9E75" stroke-width="1"/>
-        <line x1="250" y1="194" x2="250" y2="210" stroke="#1D9E75" stroke-width="1" marker-end="url(#arr)"/>
-
-        <!-- CSP Check 1 -->
-        <g class="flow-node" data-node="csp-check1">
-          <rect class="node-bg" x="70" y="210" width="360" height="56" rx="6" fill="#150f2e" stroke="#534AB7" stroke-width="1"/>
-          <text font-size="11" font-weight="600" x="250" y="230" text-anchor="middle" dominant-baseline="central" fill="#a78bfa">CSP evaluates all sensor data</text>
-          <text font-size="10" x="250" y="248" text-anchor="middle" dominant-baseline="central" fill="#7c6fc7">Supporter + pod sensors all flow here</text>
-          <text font-size="10" x="250" y="261" text-anchor="middle" dominant-baseline="central" fill="#7c6fc7">Particle or VOC readings beyond acceptable levels?</text>
-        </g>
-        <line x1="250" y1="266" x2="250" y2="288" stroke="#534AB7" stroke-width="1.2" marker-end="url(#arr)"/>
-
-        <!-- Diamond 1 -->
-        <g class="flow-node" data-node="diamond1">
-          <polygon class="node-bg" points="250,288 328,312 250,336 172,312" fill="#150f2e" stroke="#534AB7" stroke-width="1"/>
-          <text font-size="11" font-weight="600" x="250" y="307" text-anchor="middle" dominant-baseline="central" fill="#a78bfa">Readings elevated?</text>
-          <text font-size="9" x="250" y="323" text-anchor="middle" dominant-baseline="central" fill="#7c6fc7">beyond acceptable levels</text>
-        </g>
-
-        <!-- Condition A — loops back up left side -->
-        <path d="M172 312 L44 312 L44 142" fill="none" stroke="#4a6b85" stroke-width="1" stroke-dasharray="4 3" marker-end="url(#arr)"/>
-        <g class="flow-node" data-node="condA">
-          <rect class="node-bg" x="44" y="296" width="96" height="32" rx="4" fill="#132030" stroke="#4a6b85" stroke-width="0.8"/>
-          <text font-size="10" font-weight="600" x="92" y="308" text-anchor="middle" dominant-baseline="central" fill="#8ab0cc">Condition A</text>
-          <text font-size="9" x="92" y="321" text-anchor="middle" dominant-baseline="central" fill="#4a6b85">No anomaly → loop</text>
-        </g>
-        <text font-size="9" x="163" y="303" text-anchor="end" fill="#4a6b85">NO</text>
-
-        <line x1="250" y1="336" x2="250" y2="358" stroke="#534AB7" stroke-width="1.2" marker-end="url(#arr)"/>
-        <text font-size="9" x="260" y="350" fill="#534AB7">YES</text>
-
-        <!-- Phase 2 header -->
-        <rect x="60" y="358" width="380" height="22" rx="4" fill="#0d2535" stroke="#1a4060" stroke-width="0.8"/>
-        <text font-size="10" x="250" y="369" text-anchor="middle" dominant-baseline="central" fill="#4db8ff" font-family="Space Mono, monospace">PHASE 2 — full 360° surface scan</text>
-
-        <!-- Three sensors -->
-        <g class="flow-node" data-node="blackfly">
-          <rect class="node-bg" x="60" y="386" width="110" height="64" rx="6" fill="#0a1a2e" stroke="#185FA5" stroke-width="1"/>
-          <text font-size="11" font-weight="600" x="115" y="406" text-anchor="middle" dominant-baseline="central" fill="#4db8ff">Blackfly</text>
-          <text font-size="10" x="115" y="422" text-anchor="middle" dominant-baseline="central" fill="#378ADD">RGB camera</text>
-          <text font-size="10" x="115" y="437" text-anchor="middle" dominant-baseline="central" fill="#378ADD">dark spots vs baseline</text>
-        </g>
-
-        <g class="flow-node" data-node="lidar">
-          <rect class="node-bg" x="195" y="386" width="110" height="64" rx="6" fill="#0a1a2e" stroke="#185FA5" stroke-width="1"/>
-          <text font-size="11" font-weight="600" x="250" y="406" text-anchor="middle" dominant-baseline="central" fill="#4db8ff">Micro-LIDAR</text>
-          <text font-size="10" x="250" y="422" text-anchor="middle" dominant-baseline="central" fill="#378ADD">3D geometry</text>
-          <text font-size="10" x="250" y="437" text-anchor="middle" dominant-baseline="central" fill="#378ADD">raised areas vs baseline</text>
-        </g>
-
-        <g class="flow-node" data-node="flir">
-          <rect class="node-bg" x="330" y="386" width="110" height="64" rx="6" fill="#0a1a2e" stroke="#185FA5" stroke-width="1"/>
-          <text font-size="11" font-weight="600" x="385" y="406" text-anchor="middle" dominant-baseline="central" fill="#4db8ff">FLIR Thermal</text>
-          <text font-size="10" x="385" y="422" text-anchor="middle" dominant-baseline="central" fill="#378ADD">heat map</text>
-          <text font-size="10" x="385" y="437" text-anchor="middle" dominant-baseline="central" fill="#378ADD">friction warmth vs baseline</text>
-        </g>
-
-        <line x1="115" y1="450" x2="115" y2="470" stroke="#185FA5" stroke-width="1"/>
-        <line x1="250" y1="450" x2="250" y2="470" stroke="#185FA5" stroke-width="1"/>
-        <line x1="385" y1="450" x2="385" y2="470" stroke="#185FA5" stroke-width="1"/>
-        <line x1="115" y1="470" x2="385" y2="470" stroke="#185FA5" stroke-width="1"/>
-        <line x1="250" y1="470" x2="250" y2="486" stroke="#185FA5" stroke-width="1" marker-end="url(#arr)"/>
-
-        <!-- CSP fusion -->
-        <g class="flow-node" data-node="csp-fusion">
-          <rect class="node-bg" x="70" y="486" width="360" height="68" rx="6" fill="#150f2e" stroke="#534AB7" stroke-width="1"/>
-          <text font-size="11" font-weight="600" x="250" y="506" text-anchor="middle" dominant-baseline="central" fill="#a78bfa">CSP sensor fusion — Digital Twin built</text>
-          <text font-size="10" x="250" y="524" text-anchor="middle" dominant-baseline="central" fill="#7c6fc7">All sensors compared to clean pre-moonwalk baseline</text>
-          <text font-size="10" x="250" y="540" text-anchor="middle" dominant-baseline="central" fill="#7c6fc7">Minimum two sensors must agree to flag an anomaly</text>
-        </g>
-        <line x1="250" y1="554" x2="250" y2="576" stroke="#534AB7" stroke-width="1.2" marker-end="url(#arr)"/>
-
-        <!-- Diamond 2 -->
-        <g class="flow-node" data-node="diamond2">
-          <polygon class="node-bg" points="250,576 328,600 250,624 172,600" fill="#150f2e" stroke="#534AB7" stroke-width="1"/>
-          <text font-size="11" font-weight="600" x="250" y="595" text-anchor="middle" dominant-baseline="central" fill="#a78bfa">Anomaly confirmed?</text>
-          <text font-size="9" x="250" y="611" text-anchor="middle" dominant-baseline="central" fill="#7c6fc7">sensors agree on a location</text>
-        </g>
-
-        <!-- Condition B — left side, with clear downward arrow to safe box -->
-        <line x1="172" y1="600" x2="140" y2="600" stroke="#3B6D11" stroke-width="1" marker-end="url(#arr)"/>
-        <text font-size="9" x="163" y="592" text-anchor="end" fill="#3B6D11">NO</text>
-        <g class="flow-node" data-node="condB">
-          <rect class="node-bg" x="44" y="582" width="96" height="36" rx="4" fill="#0a1f0a" stroke="#3B6D11" stroke-width="0.8"/>
-          <text font-size="10" font-weight="600" x="92" y="596" text-anchor="middle" dominant-baseline="central" fill="#00ffc8">Condition B</text>
-          <text font-size="9" x="92" y="609" text-anchor="middle" dominant-baseline="central" fill="#5DCAA5">No anomaly found</text>
-        </g>
-        <!-- Condition B arrow down to shared safe box -->
-        <line x1="92" y1="618" x2="92" y2="760" stroke="#3B6D11" stroke-width="1" stroke-dasharray="4 3"/>
-        <line x1="92" y1="760" x2="44" y2="760" stroke="#3B6D11" stroke-width="1"/>
-        <line x1="44" y1="760" x2="44" y2="800" stroke="#3B6D11" stroke-width="1" marker-end="url(#arr)"/>
-
-        <!-- YES anomaly → Phase 3 -->
-        <line x1="250" y1="624" x2="250" y2="646" stroke="#534AB7" stroke-width="1.2" marker-end="url(#arr)"/>
-        <text font-size="9" x="260" y="638" fill="#534AB7">YES</text>
-
-        <!-- Phase 3 header -->
-        <rect x="160" y="646" width="280" height="22" rx="4" fill="#0d2535" stroke="#1a4060" stroke-width="0.8"/>
-        <text font-size="10" x="300" y="657" text-anchor="middle" dominant-baseline="central" fill="#4db8ff" font-family="Space Mono, monospace">PHASE 3 — Raman chemical verification</text>
-
-        <!-- Raman + CSP reads spectrum -->
-        <g class="flow-node" data-node="raman">
-          <rect class="node-bg" x="160" y="674" width="130" height="60" rx="6" fill="#0a1a2e" stroke="#185FA5" stroke-width="1"/>
-          <text font-size="11" font-weight="600" x="225" y="694" text-anchor="middle" dominant-baseline="central" fill="#4db8ff">Raman laser</text>
-          <text font-size="10" x="225" y="710" text-anchor="middle" dominant-baseline="central" fill="#378ADD">fires at anomaly</text>
-          <text font-size="10" x="225" y="725" text-anchor="middle" dominant-baseline="central" fill="#378ADD">non-destructive</text>
-        </g>
-
-        <g class="flow-node" data-node="csp-spectrum">
-          <rect class="node-bg" x="305" y="674" width="135" height="60" rx="6" fill="#150f2e" stroke="#534AB7" stroke-width="1"/>
-          <text font-size="11" font-weight="600" x="372" y="694" text-anchor="middle" dominant-baseline="central" fill="#a78bfa">CSP reads spectrum</text>
-          <text font-size="10" x="372" y="710" text-anchor="middle" dominant-baseline="central" fill="#7c6fc7">mineral fingerprint</text>
-          <text font-size="10" x="372" y="725" text-anchor="middle" dominant-baseline="central" fill="#7c6fc7">olivine, pyroxene...</text>
-        </g>
-
-        <line x1="225" y1="734" x2="225" y2="754" stroke="#534AB7" stroke-width="1"/>
-        <line x1="372" y1="734" x2="372" y2="754" stroke="#534AB7" stroke-width="1"/>
-        <line x1="225" y1="754" x2="372" y2="754" stroke="#534AB7" stroke-width="1"/>
-        <line x1="300" y1="754" x2="300" y2="772" stroke="#534AB7" stroke-width="1" marker-end="url(#arr)"/>
-
-        <!-- Diamond 3 -->
-        <g class="flow-node" data-node="diamond3">
-          <polygon class="node-bg" points="300,772 378,796 300,820 222,796" fill="#150f2e" stroke="#534AB7" stroke-width="1"/>
-          <text font-size="11" font-weight="600" x="300" y="791" text-anchor="middle" dominant-baseline="central" fill="#a78bfa">Regolith confirmed?</text>
-          <text font-size="9" x="300" y="807" text-anchor="middle" dominant-baseline="central" fill="#7c6fc7">mineral signature match</text>
-        </g>
-
-        <!-- Condition C — left side, arrow down to same shared safe box -->
-        <line x1="222" y1="796" x2="160" y2="796" stroke="#3B6D11" stroke-width="1" marker-end="url(#arr)"/>
-        <text font-size="9" x="215" y="788" text-anchor="end" fill="#3B6D11">NO</text>
-        <g class="flow-node" data-node="condC">
-          <rect class="node-bg" x="60" y="778" width="100" height="36" rx="4" fill="#0a1f0a" stroke="#3B6D11" stroke-width="0.8"/>
-          <text font-size="10" font-weight="600" x="110" y="792" text-anchor="middle" dominant-baseline="central" fill="#00ffc8">Condition C</text>
-          <text font-size="9" x="110" y="805" text-anchor="middle" dominant-baseline="central" fill="#5DCAA5">Not regolith — safe</text>
-        </g>
-        <!-- Condition C arrow down to shared safe box -->
-        <line x1="110" y1="814" x2="110" y2="844" stroke="#3B6D11" stroke-width="1" marker-end="url(#arr)"/>
-
-        <!-- SHARED SAFE endpoint — B and C both arrive here -->
-        <g class="flow-node" data-node="safe-bc">
-          <rect class="node-bg" x="44" y="800" width="130" height="56" rx="6" fill="#0a1f0a" stroke="#00ffc8" stroke-width="1.5"/>
-          <text font-size="11" font-weight="600" x="109" y="820" text-anchor="middle" dominant-baseline="central" fill="#00ffc8">Suit confirmed clean</text>
-          <text font-size="10" x="109" y="838" text-anchor="middle" dominant-baseline="central" fill="#5DCAA5">Crew cleared — helmet off</text>
-        </g>
-
-        <!-- YES regolith → Condition D -->
-        <line x1="300" y1="820" x2="300" y2="844" stroke="#A32D2D" stroke-width="1.2" marker-end="url(#arr)"/>
-        <text font-size="9" x="310" y="835" fill="#A32D2D">YES</text>
-
-        <!-- Condition D header -->
-        <rect x="160" y="844" width="280" height="22" rx="4" fill="#2e0a0a" stroke="#6b1a1a" stroke-width="0.8"/>
-        <text font-size="10" x="300" y="855" text-anchor="middle" dominant-baseline="central" fill="#ff6b6b" font-family="Space Mono, monospace">CONDITION D — Response fires immediately</text>
-
-        <!-- Three simultaneous response actions -->
-        <line x1="300" y1="866" x2="300" y2="882" stroke="#A32D2D" stroke-width="1.2"/>
-        <line x1="200" y1="882" x2="400" y2="882" stroke="#A32D2D" stroke-width="1.2"/>
-        <line x1="200" y1="882" x2="200" y2="898" stroke="#A32D2D" stroke-width="1.2" marker-end="url(#arr)"/>
-        <line x1="300" y1="882" x2="300" y2="898" stroke="#A32D2D" stroke-width="1.2" marker-end="url(#arr)"/>
-        <line x1="400" y1="882" x2="400" y2="898" stroke="#A32D2D" stroke-width="1.2" marker-end="url(#arr)"/>
-
-        <g class="flow-node" data-node="display-alert">
-          <rect class="node-bg" x="158" y="898" width="82" height="68" rx="5" fill="#1a0a0a" stroke="#A32D2D" stroke-width="1"/>
-          <text font-size="10" font-weight="600" x="199" y="916" text-anchor="middle" dominant-baseline="central" fill="#ff6b6b">Crew display</text>
-          <text font-size="9" x="199" y="930" text-anchor="middle" dominant-baseline="central" fill="#E24B4A">suit location shown</text>
-          <text font-size="9" x="199" y="944" text-anchor="middle" dominant-baseline="central" fill="#E24B4A">keep helmet on</text>
-          <text font-size="9" x="199" y="958" text-anchor="middle" dominant-baseline="central" fill="#E24B4A">wipe flagged area</text>
-        </g>
-
-        <g class="flow-node" data-node="nasa-systems">
-          <rect class="node-bg" x="252" y="898" width="96" height="68" rx="5" fill="#1a1200" stroke="#BA7517" stroke-width="1"/>
-          <text font-size="10" font-weight="600" x="300" y="916" text-anchor="middle" dominant-baseline="central" fill="#ffd166">NASA systems</text>
-          <text font-size="9" x="300" y="930" text-anchor="middle" dominant-baseline="central" fill="#EF9F27">ECLSS enhanced</text>
-          <text font-size="9" x="300" y="944" text-anchor="middle" dominant-baseline="central" fill="#EF9F27">mission control</text>
-          <text font-size="9" x="300" y="958" text-anchor="middle" dominant-baseline="central" fill="#EF9F27">event logged</text>
-        </g>
-
-        <g class="flow-node" data-node="pops-monitor">
-          <rect class="node-bg" x="360" y="898" width="80" height="68" rx="5" fill="#150f2e" stroke="#534AB7" stroke-width="1"/>
-          <text font-size="10" font-weight="600" x="400" y="916" text-anchor="middle" dominant-baseline="central" fill="#a78bfa">POPS watch</text>
-          <text font-size="9" x="400" y="930" text-anchor="middle" dominant-baseline="central" fill="#7c6fc7">pod holds still</text>
-          <text font-size="9" x="400" y="944" text-anchor="middle" dominant-baseline="central" fill="#7c6fc7">monitors air</text>
-          <text font-size="9" x="400" y="958" text-anchor="middle" dominant-baseline="central" fill="#7c6fc7">count dropping?</text>
-        </g>
-
-        <!-- Join to POPS wait -->
-        <line x1="199" y1="966" x2="199" y2="984" stroke="#BA7517" stroke-width="1"/>
-        <line x1="300" y1="966" x2="300" y2="984" stroke="#BA7517" stroke-width="1"/>
-        <line x1="400" y1="966" x2="400" y2="984" stroke="#BA7517" stroke-width="1"/>
-        <line x1="199" y1="984" x2="400" y2="984" stroke="#BA7517" stroke-width="1"/>
-        <line x1="300" y1="984" x2="300" y2="1002" stroke="#BA7517" stroke-width="1" marker-end="url(#arr)"/>
-
-        <!-- POPS wait box — no hard numbers -->
-        <g class="flow-node" data-node="pops-wait">
-          <rect class="node-bg" x="100" y="1002" width="300" height="56" rx="6" fill="#150f2e" stroke="#534AB7" stroke-width="1"/>
-          <text font-size="11" font-weight="600" x="250" y="1022" text-anchor="middle" dominant-baseline="central" fill="#a78bfa">POPS monitors continuously</text>
-          <text font-size="10" x="250" y="1040" text-anchor="middle" dominant-baseline="central" fill="#7c6fc7">Waiting for particle levels to drop within bounds</text>
-          <text font-size="10" x="250" y="1052" text-anchor="middle" dominant-baseline="central" fill="#7c6fc7">Live reading shown to crew on display</text>
-        </g>
-        <line x1="300" y1="1058" x2="300" y2="1080" stroke="#534AB7" stroke-width="1.2" marker-end="url(#arr)"/>
-
-        <!-- Diamond 4 — no hard numbers -->
-        <g class="flow-node" data-node="diamond4">
-          <polygon class="node-bg" points="300,1080 378,1104 300,1128 222,1104" fill="#150f2e" stroke="#534AB7" stroke-width="1"/>
-          <text font-size="11" font-weight="600" x="300" y="1099" text-anchor="middle" dominant-baseline="central" fill="#a78bfa">Levels within bounds?</text>
-          <text font-size="9" x="300" y="1115" text-anchor="middle" dominant-baseline="central" fill="#7c6fc7">particle count acceptable</text>
-        </g>
-
-        <!-- NO loop — label fits properly -->
-        <path d="M378 1104 L456 1104 L456 1031 L400 1031" fill="none" stroke="#A32D2D" stroke-width="1" stroke-dasharray="4 3" marker-end="url(#arr)"/>
-        <text font-size="9" x="460" y="1082" fill="#A32D2D">NO —</text>
-        <text font-size="9" x="460" y="1095" fill="#A32D2D">still above</text>
-        <text font-size="9" x="460" y="1108" fill="#A32D2D">keep waiting</text>
-
-        <!-- YES → auto re-scan -->
-        <line x1="300" y1="1128" x2="300" y2="1150" stroke="#3B6D11" stroke-width="1.2" marker-end="url(#arr)"/>
-        <text font-size="9" x="310" y="1142" fill="#3B6D11">YES</text>
-
-        <!-- Re-scan box -->
-        <g class="flow-node" data-node="rescan">
-          <rect class="node-bg" x="100" y="1150" width="300" height="72" rx="6" fill="#1a1200" stroke="#BA7517" stroke-width="1"/>
-          <text font-size="11" font-weight="600" x="250" y="1170" text-anchor="middle" dominant-baseline="central" fill="#ffd166">Auto re-scan triggered</text>
-          <text font-size="10" x="250" y="1188" text-anchor="middle" dominant-baseline="central" fill="#EF9F27">Pod re-activates — full scan repeats</text>
-          <text font-size="10" x="250" y="1204" text-anchor="middle" dominant-baseline="central" fill="#EF9F27">Raman re-fires at original coordinates</text>
-          <text font-size="10" x="250" y="1218" text-anchor="middle" dominant-baseline="central" fill="#EF9F27">If regolith found → Condition D repeats</text>
-        </g>
-        <!-- Re-scan loop back arrow -->
-        <path d="M100 1186 L44 1186 L44 370" fill="none" stroke="#BA7517" stroke-width="1" stroke-dasharray="4 3" marker-end="url(#arr)"/>
-
-        <line x1="300" y1="1222" x2="300" y2="1246" stroke="#3B6D11" stroke-width="1.2" marker-end="url(#arr)"/>
-        <text font-size="9" x="310" y="1237" fill="#3B6D11">clean</text>
-
-        <!-- Condition E — no hard numbers -->
-        <g class="flow-node" data-node="condE">
-          <rect class="node-bg" x="70" y="1246" width="360" height="62" rx="8" fill="#0a1f0a" stroke="#00ffc8" stroke-width="1.5"/>
-          <text font-size="13" font-weight="600" x="250" y="1266" text-anchor="middle" dominant-baseline="central" fill="#00ffc8">Condition E — Crew cleared</text>
-          <text font-size="10" x="250" y="1284" text-anchor="middle" dominant-baseline="central" fill="#5DCAA5">Airborne levels within bounds AND Raman confirms clean</text>
-          <text font-size="10" x="250" y="1298" text-anchor="middle" dominant-baseline="central" fill="#5DCAA5">Helmet removal approved — Aether returns to standby</text>
-        </g>
-
-      </svg>
-    </div>
-    <div id="detail-panel">
-      <div class="detail-header">
-        <h3>Step Details</h3>
-      </div>
-      <div class="detail-body" id="detail-body">
-        <div class="detail-empty">
-          <div class="pulse-ring"></div>
-          <p>Click any box<br>in the diagram</p>
+      <div class="ph fade d3">
+        <div class="ph-num">Phase 3</div>
+        <div class="ph-name">Chemical Verification</div>
+        <p class="ph-desc">Raman laser fires at the exact SLAM-registered coordinates. CSP compares the returned spectrum against a lunar mineral library — olivine, pyroxene, ilmenite. Non-destructive. No ablation. No vaporized contaminants. Pass or fail in seconds. NASA SHERLOC heritage.</p>
+        <div class="pills">
+          <span class="pill g">Raman</span><span class="pill g">Mineral Library</span><span class="pill g">SHERLOC Heritage</span>
         </div>
       </div>
     </div>
+
+    <div style="margin-top:4rem;" class="fade">
+      <div class="label a">Decision States</div>
+      <h2 class="sec-title">Five Verified Conditions</h2>
+      <p class="sec-sub">Every Aether session ends with one of five states. Each is mapped to a specific crew action. No ambiguity. No Earth contact needed.</p>
+    </div>
+    <table class="ctable fade d1">
+      <thead><tr><th>State</th><th>What Triggered It</th><th>Crew Action</th></tr></thead>
+      <tbody>
+        <tr><td><span class="cl g">A</span></td><td>Phase 1 clean throughout full descent — air is clear</td><td class="ca g">Proceed — no surface scan needed</td></tr>
+        <tr><td><span class="cl g">B</span></td><td>Phase 1 elevated — Phase 2 finds no surface anomaly</td><td class="ca g">Surface confirmed clean — proceed</td></tr>
+        <tr><td><span class="cl y">C</span></td><td>Anomaly confirmed — Raman identifies non-regolith material</td><td class="ca y">False alarm confirmed — proceed</td></tr>
+        <tr><td><span class="cl r">D</span></td><td>Raman confirms lunar regolith signature</td><td class="ca r">Hold — wipe flagged area, ECLSS enhanced, mission control notified</td></tr>
+        <tr><td><span class="cl g">E</span></td><td>Air clear + re-scan Raman confirms clean</td><td class="ca g">Decontamination verified — helmet removal approved</td></tr>
+      </tbody>
+    </table>
   </div>
+</section>
 
-  <!-- ===== COMPONENTS PANEL ===== -->
-  <div class="panel active" id="components-panel">
-    <h2 style="font-family:'Space Mono',monospace;font-size:20px;margin-bottom:6px">System Components</h2>
-    <p style="color:var(--text3);font-size:13px;margin-bottom:4px">Click any component to see full technical details</p>
-    <div class="components-grid" id="components-grid"></div>
-  </div>
+<hr class="div">
 
-  <!-- ===== CONDITIONS PANEL ===== -->
-  <div class="panel" id="conditions-panel">
-    <h2 style="font-family:'Space Mono',monospace;font-size:20px;margin-bottom:20px">Five Operating Conditions</h2>
-    <div id="conditions-list"></div>
-  </div>
-
-</main>
-
-<!-- MODAL -->
-<div id="modal-overlay">
-  <div id="modal">
-    <div class="modal-header">
-      <div>
-        <div id="modal-tag" class="badge badge-blue" style="margin-bottom:8px"></div>
-        <div id="modal-title" style="font-size:18px;font-weight:600;color:var(--text)"></div>
+<section id="morpheus" class="sec">
+  <div class="w">
+    <div class="fade">
+      <div class="label m">Morpheus</div>
+      <h2 class="sec-title">Longitudinal Crew Health Monitoring</h2>
+      <p class="sec-sub">Not a medical device. An advisory system that learns each astronaut over time and surfaces deviations — for the flight surgeon to interpret and act on.</p>
+    </div>
+    <div class="modes">
+      <div class="mode fade d1">
+        <div class="mode-time">Daily · 3–5 minutes</div>
+        <div class="mode-name">Daily Baseline Mode</div>
+        <ul class="mode-list">
+          <li>EAR fatigue detection (Sony camera — 2-DOF arm)</li>
+          <li>Skin temperature (FLIR Boson+ — fixed)</li>
+          <li class="contact">PPG — heart rate + SpO₂ (finger clip)</li>
+          <li>PVT-B reaction time task on display</li>
+          <li>Updates personal longitudinal baseline</li>
+        </ul>
       </div>
-      <button class="modal-close" id="modal-close">✕</button>
+      <div class="mode fade d2">
+        <div class="mode-time">Pre-EVA · 5–7 minutes</div>
+        <div class="mode-name">Pre-EVA Readiness Mode</div>
+        <ul class="mode-list">
+          <li>Full daily baseline assessment</li>
+          <li class="contact">ECG — cardiac monitoring added</li>
+          <li>Hand-raise reaction time test</li>
+          <li>Advisory go / no-go data for flight surgeon</li>
+        </ul>
+      </div>
+      <div class="mode fade d3">
+        <div class="mode-time">Post-EVA · 8–10 minutes</div>
+        <div class="mode-name">Post-EVA Recovery Mode</div>
+        <ul class="mode-list">
+          <li>Full passive assessment</li>
+          <li class="contact">ECG + hand-raise task</li>
+          <li class="opt">EMG — optional for high-load EVAs</li>
+          <li>Compared to pre-EVA + long-term baseline</li>
+          <li>Flight surgeon receives recovery trend</li>
+        </ul>
+      </div>
     </div>
-    <div class="modal-body">
-      <div class="modal-visual" id="modal-visual"></div>
-      <div class="modal-desc" id="modal-desc"></div>
-      <div class="modal-specs" id="modal-specs"></div>
+
+    <div style="margin-top:4rem;" class="fade">
+      <div class="label m">Advisory Outputs</div>
+      <h2 class="sec-title">What Morpheus Tells the Flight Surgeon</h2>
+    </div>
+    <div class="adv-note fade d1">
+      <strong>Every output is advisory.</strong> Every flag includes the specific baseline comparison that produced it. Morpheus informs the flight surgeon — it does not replace medical judgment.
+    </div>
+    <div class="outputs">
+      <div class="out ok fade d1">
+        <div class="out-state ok">Within Baseline</div>
+        <p>All readings within personal range. Crew cleared to continue post-EVA operations. Full data transmitted to flight surgeon.</p>
+      </div>
+      <div class="out warn fade d2">
+        <div class="out-state warn">Deviation Flagged</div>
+        <p>One or more metrics outside expected personal range. Advisory summary generated for flight surgeon review with full baseline context.</p>
+      </div>
+      <div class="out alert fade d3">
+        <div class="out-state alert">Significant Deviation</div>
+        <p>Meaningful drop in reaction time, HRV, or key metrics. Data provided to flight surgeon for go / no-go on next scheduled EVA.</p>
+      </div>
     </div>
   </div>
-</div>
+</section>
+
+<hr class="div">
+
+<section id="integration" class="sec">
+  <div class="w">
+    <div class="fade">
+      <div class="label b">Integrated Operation</div>
+      <h2 class="sec-title">Why Both Systems Are Needed</h2>
+      <p class="sec-sub">Each system is fully independent and modular. Together they create a verified checkpoint that does not currently exist in any proposed or deployed airlock system.</p>
+    </div>
+    <div class="int-box fade d1">
+      <div class="int-sys">
+        <div class="int-name a">AETHER</div>
+        <p class="int-q">Answers:<br><strong>Is the environment safe?</strong></p>
+      </div>
+      <div class="int-plus">+</div>
+      <div class="int-sys">
+        <div class="int-name m">MORPHEUS</div>
+        <p class="int-q">Answers:<br><strong>Is the crew member ready?</strong></p>
+      </div>
+      <div class="int-footer">
+        When Aether confirms the airlock is clear, that result is written to the shared local data record. Morpheus reads it and transitions from standby to active assessment automatically — no manual crew input. Both systems share the same radiation-hardened CSP processor and transmit a unified data package to flight surgeons via IWIS.<br><br>
+        <strong>A clean airlock does not guarantee a ready crew member. A ready crew member cannot safely remove their helmet into a contaminated environment. Both questions require a verified answer before operations resume.</strong>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="div">
+
+<footer>
+  <p class="ft">Team MEKAH</p>
+  <p class="fs">Santa Ana College · NASA ORBIT Competition · Track 2: ORBIT Space</p>
+  <div class="fl"></div>
+  <p class="fn">
+    Ken (Electrical Engineering) · Michael (Mechanical Engineering) · Arthur (Biomedical Engineering)<br>
+    Anthony (Mechanical Design & Architecture) · My Le (Electrical Engineering, Team Lead)<br><br>
+    Advisors: Dr. Alexander Natale (Physics) · Dr. Peter Reonisto, MD · Prof. Timothy Reonisto (Physiology) · Helen Schwartz (Aerospace, Caltech/LIGO)
+  </p>
+</footer>
 
 <script>
-// ===== DATA =====
+const canvas = document.getElementById('space');
+const ctx = canvas.getContext('2d');
+let W, H, stars = [];
 
-const flowNodes = {
-  entry:{title:'Astronaut Returns from Moonwalk',phase:'Start',color:'#4a6b85',desc:`<p>The astronaut has completed an EVA on the lunar surface. Their suit may be carrying lunar regolith — ultra-fine, sharp, electrostatically charged particles that pose a health risk if inhaled inside the habitat.</p><p>As they enter the airlock, repressurization begins. The three Supporter units on the walls are already running at standby. Aether begins watching immediately.</p>`,progress:5},
-  'pops-descent':{title:'Pod Descends — Air Sampling Begins',phase:'Phase 1',color:'#1D9E75',desc:`<p>The pod descends from its parked position near the ceiling while simultaneously beginning to rotate. As it descends, the POPS inlet samples the air at every height level — building a spatial map of particle concentration through the airlock volume.</p><p>Pod-mounted sampling is more informative than a fixed wall sensor because it captures concentration variations at different heights — dust tends to concentrate near where it entered, giving the CSP early directional information.</p>`,progress:15},
-  'voc-humidity':{title:'Environmental Sensors — VOC and Humidity',phase:'Phase 1',color:'#1D9E75',desc:`<p>Two small sensors mounted on the pod provide complementary early warning signals alongside the POPS. The VOC (Volatile Organic Compound) sensor detects trace chemical reactions triggered when lunar regolith contacts suit materials or cabin air. Lunar regolith is chemically reactive and can produce detectable chemical changes even at low concentrations.</p><p>The humidity sensor monitors moisture levels in the airlock. Lunar dust is hygroscopic — it absorbs moisture — and a localized humidity drop near the suit can serve as an indirect indicator of dust presence before particle counts rise significantly. Both sensors feed into the CSP's Phase 1 evaluation alongside the POPS reading.</p>`,progress:18},
-  'csp-check1':{title:'CSP Evaluates All Sensor Data',phase:'Phase 1',color:'#534AB7',desc:`<p>The CSP (CubeSat Space Processor) receives data from all sensors simultaneously — the Supporter wall sensors and the pod sensors — and evaluates whether particle concentration or VOC readings have risen beyond acceptable levels.</p><p>If neither reading is anomalous, the system loops back quietly and continues watching. If either reading exceeds the defined threshold, Phase 2 is activated immediately.</p>`,progress:22},
-  diamond1:{title:'Decision: Elevated Readings?',phase:'Phase 1',color:'#534AB7',desc:`<p>The first decision gate. The CSP asks: has particle concentration risen beyond acceptable limits, or is there a VOC anomaly?</p><p>NO → Condition A: the system loops back and keeps monitoring. Nothing alerts the crew.</p><p>YES → Phase 2 activates. Filtration ramps to maximum speed immediately.</p>`,progress:25},
-  condA:{title:'Condition A — No Anomaly, Loop Back',phase:'Condition A',color:'#4a6b85',desc:`<p>Normal baseline state. No elevated readings were detected. The system resets its monitoring window and continues watching silently. The filtration stays at low standby speed. The crew sees no alert.</p><p>This condition represents a clean entry — Aether confirms the environment is within acceptable bounds and keeps watching.</p>`,progress:10},
-  blackfly:{title:'Blackfly Camera — Visual Surface Scan',phase:'Phase 2',color:'#185FA5',desc:`<p>During the full 360° rotation, the Blackfly camera photographs the entire suit surface. The CSP compares each frame against the pre-moonwalk clean baseline image.</p><p>Areas that appear darker, differently textured, or otherwise changed from baseline are flagged as potential anomalies. The camera is one of three sensors contributing to the fusion decision — it cannot flag an anomaly alone.</p>`,progress:40},
-  lidar:{title:'Micro-LIDAR — 3D Geometry Scan',phase:'Phase 2',color:'#185FA5',desc:`<p>The LIDAR maps the physical geometry of the suit surface and compares it to the baseline 3D profile. Any location that is physically raised above its normal profile — as a dust deposit would be — registers as a geometric anomaly.</p><p>LIDAR is especially useful for catching deposits that may not be visually distinct but have physically altered the suit surface contour.</p>`,progress:43},
-  flir:{title:'FLIR Thermal — Heat Signature Scan',phase:'Phase 2',color:'#185FA5',desc:`<p>The FLIR thermal camera maps the heat signature of the suit surface. Dust particles lodged in suit joints or seams can cause friction as the astronaut moves, producing localized warmth above baseline.</p><p>Thermal imaging also helps distinguish real anomalies from camera false positives — a shadow looks dark to the RGB camera but shows no thermal elevation. A genuine dust deposit in a moving joint is both visually different and thermally elevated.</p>`,progress:46},
-  'csp-fusion':{title:'CSP Sensor Fusion — Digital Twin Built',phase:'Phase 2',color:'#534AB7',desc:`<p>The CSP combines all three sensor streams into a unified analysis. The agreement rule: at least two of the three sensors must flag the same location before the CSP considers it a confirmed anomaly.</p><p>This multi-sensor agreement requirement eliminates single-sensor noise. The result updates the Digital Twin — a live model of the current suit state relative to the clean baseline — with flagged coordinates stored for Raman targeting.</p>`,progress:55},
-  diamond2:{title:'Decision: Anomaly Confirmed?',phase:'Phase 2',color:'#534AB7',desc:`<p>The second decision gate. Did at least two sensors independently flag the same location?</p><p>NO → Condition B: the suit surface shows no confirmed anomaly despite the initial spike. The environment is within acceptable bounds. Safe to proceed.</p><p>YES → Phase 3. The Raman spectrometer fires at the confirmed anomaly coordinates.</p>`,progress:60},
-  condB:{title:'Condition B — No Anomaly on Suit',phase:'Condition B',color:'#3B6D11',desc:`<p>Despite detecting elevated airborne particles in Phase 1, the full surface scan found no confirmed contamination on the suit. The particles may have shaken loose on entry or were already present in the airlock air.</p><p>The system issues a clear status and the crew may proceed. Filtration returns to standby. Event is logged.</p>`,progress:65},
-  raman:{title:'Raman Laser Fires at Anomaly Location',phase:'Phase 3',color:'#185FA5',desc:`<p>The Raman spectrometer fires at the precise coordinates flagged by the CSP. The laser excites the molecules at that location, and the scattered light carries a chemical fingerprint of whatever material is present.</p><p>Raman is completely non-destructive — the suit material is untouched. This approach was selected specifically because it does not ablate, vaporize, or alter the sample in any way, making it safe for use in a crewed airlock environment.</p>`,progress:72},
-  'csp-spectrum':{title:'CSP Reads the Mineral Fingerprint',phase:'Phase 3',color:'#534AB7',desc:`<p>The CSP compares the returned spectrum against a validated reference library of lunar regolith mineral signatures. Lunar regolith contains a characteristic combination of minerals — including olivine, pyroxene, plagioclase, and ilmenite — that together form a recognizable fingerprint.</p><p>Common cabin contaminants produce clearly different spectral patterns. The full spectrum is evaluated, not just a single element — making the identification robust rather than reliant on any single marker.</p>`,progress:76},
-  diamond3:{title:'Decision: Lunar Regolith Confirmed?',phase:'Phase 3',color:'#534AB7',desc:`<p>The third and most decisive gate. Does the Raman spectrum match the lunar mineral reference library?</p><p>NO → Condition C: the material is not identified as lunar regolith. The anomaly was likely a harmless cabin contaminant. The crew is cleared.</p><p>YES → Condition D: regolith is chemically confirmed. The full response activates immediately.</p>`,progress:80},
-  condC:{title:'Condition C — Not Regolith, Crew Cleared',phase:'Condition C',color:'#3B6D11',desc:`<p>The anomaly was identified as something other than lunar regolith. The Raman spectrum did not match the lunar mineral fingerprint — the material is likely a harmless contaminant.</p><p>This outcome demonstrates the value of chemical verification: without Raman, every surface anomaly would require a full decontamination response. With it, Aether can clearly distinguish what is dangerous from what is not.</p>`,progress:82},
-  'display-alert':{title:'Crew Display Shows Alert',phase:'Condition D',color:'#A32D2D',desc:`<p>All three Supporter display screens immediately show a clear alert: regolith has been confirmed, the specific location on the suit is identified, and the crew is instructed to keep the helmet on and address the flagged area per established post-EVA protocol.</p><p>The display is designed to be readable by a suited, potentially fatigued crew member — simple language, clear instruction, live status visible at all times.</p>`,progress:87},
-  'nasa-systems':{title:'NASA Systems Notified',phase:'Condition D',color:'#BA7517',desc:`<p>Simultaneously, Aether interfaces with the habitat's existing infrastructure. The ECLSS is signaled to switch to enhanced filtration mode. Mission control receives a telemetry notification. A timestamped record is added to the mission log.</p><p>Aether is designed to work alongside existing NASA systems — not to replace them. The chemical confirmation Aether provides gives those systems the correct trigger to act on.</p>`,progress:88},
-  'pops-monitor':{title:'POPS Monitors Airborne Levels',phase:'Condition D',color:'#534AB7',desc:`<p>The pod stops rotating and holds position. The POPS continues sampling the airlock air at regular intervals, watching the particle concentration trend as the filtration works and the crew follows wipe-down protocol.</p><p>The live reading is shown on the crew display so the astronaut can observe the situation improving in real time rather than waiting blindly.</p>`,progress:89},
-  'pops-wait':{title:'Waiting for Particle Levels to Clear',phase:'Condition D',color:'#534AB7',desc:`<p>The system holds in a monitoring loop. Each sample the CSP checks whether airborne particle concentration has dropped to within acceptable bounds. If it has not, the system continues waiting and the crew continues the decontamination procedure.</p><p>When the reading clears, the automatic re-scan is triggered — not a manual decision, not an assumption. The system verifies for itself.</p>`,progress:90},
-  diamond4:{title:'Decision: Airborne Levels Cleared?',phase:'Condition D',color:'#534AB7',desc:`<p>The fourth decision gate. Has the airborne particle concentration dropped to within acceptable bounds?</p><p>NO → loop back, keep waiting. Filtration continues at maximum.</p><p>YES → the auto re-scan is triggered. Clearing airborne levels alone does not issue crew clearance — the suit surface must be re-verified first.</p>`,progress:92},
-  rescan:{title:'Auto Re-scan — Verification of Decontamination',phase:'Condition D',color:'#BA7517',desc:`<p>The pod re-activates and performs a full new scan of the suit surface, rebuilding the digital twin from scratch and comparing it to the original clean baseline — not the contaminated state.</p><p>Crucially, the Raman spectrometer re-fires at the original flagged coordinates even if the camera and LIDAR no longer detect anything there. Dust can be pressed into suit fabric by wiping — no longer physically visible but still chemically detectable. Only when both the surface scan and the Raman confirm clean does the system proceed to Condition E.</p>`,progress:95},
-  condE:{title:'Condition E — Decontamination Confirmed',phase:'Condition E',color:'#00ffc8',desc:`<p>The final outcome. Two independent confirmations must be simultaneously true: airborne particle levels are within acceptable bounds, and the Raman spectrometer confirms the previously flagged locations are now clean.</p><p>When both are satisfied, the crew display shows clearance for helmet removal. The event is logged in full. Aether returns to standby. This is the verification step that no existing system in this context currently provides.</p>`,progress:100},
-  'safe-bc':{title:'Suit is Clean — Crew Cleared',phase:'Safe Outcome',color:'#00ffc8',desc:`<p>This outcome is reached from either Condition B (no surface anomaly found despite airborne spike) or Condition C (anomaly found but confirmed as non-regolith by Raman).</p><p>In both cases Aether has verified the situation is safe and the crew may proceed with helmet removal. The system returns to standby and logs the event.</p>`,progress:70},
-};
-
-const components = [
-  {id:'pops',name:'Handix POPS',sub:'Airborne particle counter',icon:'🔬',color:'#1D9E75',tag:'Pod sensor',tagColor:'#0a2318',tagBorder:'#1D9E75',desc:`<p>The POPS (Printed Optical Particle Spectrometer) is a compact optical particle counter that runs continuously during the pod's descent into the airlock. It measures airborne particle concentration by shining a laser through an air sample and counting how many particles scatter the light.</p><p>Because it is mounted on the descending pod rather than fixed to a wall, it builds a vertical profile of particle concentration throughout the airlock — providing much richer spatial information than a single fixed sensor could.</p><p>When the POPS detects concentration exceeding conservative particulate thresholds derived from NASA human health and habitability standards, it signals the CSP to activate Phase 2. Its key role is early warning — it cannot identify what the particles are made of, which is why the Raman spectrometer is the final verification step.</p>`},
-  {id:'env-sensors',name:'Environmental Sensors',sub:'VOC and humidity — early warning pair',icon:'🌫️',color:'#1D9E75',tag:'Pod sensor',tagColor:'#0a2318',tagBorder:'#1D9E75',desc:`<p>Two small environmental sensors are mounted on the pod alongside the POPS: a VOC (Volatile Organic Compound) sensor and a humidity sensor. Both run continuously during Phase 1 alongside the POPS, providing complementary early warning signals that the POPS alone cannot provide.</p><p>The VOC sensor detects trace chemical compounds released when lunar regolith contacts suit materials or cabin air. Lunar regolith is chemically reactive — it can trigger detectable chemical changes even at low concentrations. A sudden VOC anomaly is treated as a secondary early warning signal alongside the POPS particle count.</p><p>The humidity sensor monitors moisture levels in the airlock air. Lunar dust is hygroscopic — it absorbs moisture from the surrounding environment. A localized humidity drop near the suit surface can serve as an indirect indicator of dust concentration even before particle counts rise significantly. Together, these two sensors give the CSP three independent signals to evaluate in Phase 1 before committing to a full Phase 2 scan.</p>`},
-  {id:'blackfly',name:'Blackfly S Camera',sub:'Visual surface mapper',icon:'📷',color:'#185FA5',tag:'Pod sensor',tagColor:'#0a1a2e',tagBorder:'#185FA5',desc:`<p>The Blackfly S is an industrial machine vision camera that captures calibrated, high-fidelity images of the astronaut's suit surface during the full 360° scan. Its images are compared by the CSP against a clean baseline photograph taken before the moonwalk began.</p><p>Any area that appears darker, differently textured, or otherwise changed from the baseline is flagged as a potential anomaly. The camera's images are one input into the sensor fusion process — the CSP requires agreement from at least two of the three optical sensors before acting on any finding.</p><p>The lens is protected by an Electrodynamic Dust Shield (EDS), a NASA-heritage technology that uses electric fields to actively repel regolith particles from the lens surface without physical contact.</p>`},
-  {id:'lidar',name:'Micro-LIDAR',sub:'3D surface geometry mapper',icon:'📡',color:'#378ADD',tag:'Pod sensor',tagColor:'#0a1a2e',tagBorder:'#378ADD',desc:`<p>The micro-LIDAR unit maps the three-dimensional geometry of the suit surface by firing rapid laser pulses and measuring their return time. The result is a dense point cloud — a precise spatial map of the suit's physical contours.</p><p>This point cloud is compared to the clean pre-moonwalk baseline. If a location is physically raised beyond its normal profile — as a deposit of dust would be — the LIDAR detects it as a geometric anomaly even if the camera cannot clearly distinguish it from a shadow or fabric fold.</p><p>LIDAR and the RGB camera are complementary: the camera is sensitive to color and texture change, while LIDAR is sensitive to physical geometry change. Together they reduce false positives significantly compared to either sensor alone.</p>`},
-  {id:'flir',name:'FLIR Boson+',sub:'Thermal heat mapper',icon:'🌡️',color:'#EF9F27',tag:'Pod sensor',tagColor:'#1a1200',tagBorder:'#EF9F27',desc:`<p>The FLIR Boson+ is a compact thermal imaging camera that detects infrared radiation — the heat emitted by every surface. During the scan, it maps the thermal signature of the entire suit surface and compares it against the baseline thermal profile.</p><p>Lunar dust particles that become trapped in suit joints, seams, or mechanical interfaces can cause friction as the astronaut moves. This friction generates localized warmth that the thermal camera can detect as a hotspot above baseline — even when no visual difference is visible to the RGB camera.</p><p>Thermal imaging also helps eliminate false positives: a shadow appears dark to the RGB camera but has no thermal signature above baseline. A genuine dust deposit that has been grinding in a joint will appear both darker and warmer than baseline, giving the CSP much stronger confirmation of a real anomaly.</p>`},
-  {id:'raman',name:'Raman Spectrometer',sub:'Chemical identity verification',icon:'⚡',color:'#a78bfa',tag:'Pod sensor',tagColor:'#150f2e',tagBorder:'#534AB7',desc:`<p>The Raman spectrometer is the most important component in Aether and the one that makes it fundamentally different from all other proposed systems. It is the only sensor that can answer the core question: is what we found actually lunar regolith?</p><p>When the laser illuminates a flagged spot on the suit surface, the molecules at that location scatter the light in a pattern unique to their chemical structure — a molecular fingerprint. Lunar regolith contains a characteristic combination of minerals including olivine, pyroxene, plagioclase feldspar, and ilmenite that produce a distinctive spectral signature. Ordinary cabin contaminants like skin cells, food particles, or fabric fibers produce a completely different pattern.</p><p>Raman spectroscopy is non-destructive — the laser does not ablate, vaporize, or damage the suit material in any way. This approach was chosen specifically over laser-induced breakdown spectroscopy (LIBS) after faculty technical review identified safety concerns about ablation and vapor production in a crewed airlock environment. NASA's own SHERLOC instrument on the Perseverance rover uses Raman spectroscopy for mineral identification on Mars, providing relevant precedent for this technology in a space context.</p>`},
-  {id:'csp',name:'Space Micro CSP',sub:'Central processing — Physical AI',icon:'🧠',color:'#534AB7',tag:'Core processor',tagColor:'#150f2e',tagBorder:'#534AB7',desc:`<p>The CubeSat Space Processor (CSP) from Space Micro is the central brain of Aether. It is a radiation-hardened, FPGA-based computer co-developed with NASA Goddard Space Flight Center, designed to operate reliably in the high-radiation environment of deep space and lunar missions.</p><p>The CSP runs what we call Physical AI — rule-based decision logic grounded in known physical and chemical laws rather than learned pattern matching. Every decision the system makes is fully traceable: a specific sensor reading triggered a specific comparison against a baseline, which crossed a defined threshold, which activated a defined response. This auditability is important for safety-critical aerospace applications where decisions must be explainable.</p><p>The CSP receives data from all sensors simultaneously — Supporter wall sensors and pod sensors alike — and performs sensor fusion, digital twin comparison, Raman spectrum analysis, and system control in real time, all within a very compact and low-power footprint suitable for airlock installation.</p>`},
-  {id:'supporters',name:'Supporter Units',sub:'Wall-mounted environmental sentinels × 3',icon:'🛡️',color:'#4db8ff',tag:'Wall mounted × 3',tagColor:'#0d2535',tagBorder:'#1a4060',desc:`<p>Three Supporter units are installed symmetrically around the airlock wall, each separated by equal angular spacing so that together they provide balanced coverage of the entire airlock volume. Each unit is mounted at a height accessible to a suited crew member for inspection and maintenance.</p><p>Each Supporter contains a pressure sensor monitoring the integrity of the hatch seal, a temperature sensor providing an ambient reference for environmental calibration, a status display screen showing real-time system state to the crew, and a two-stage filtration module. All Supporter sensor data feeds continuously to the CSP alongside the pod sensors.</p><p>The filtration module uses a permanent magnet stage to capture iron-bearing particles — a property specific to lunar regolith, which contains nanophase metallic iron from billions of years of micrometeorite impacts — followed by an electrostatic precipitation stage for finer charged particles. This approach requires no consumable filter cartridges, making it suitable for extended mission durations.</p>`},
-  {id:'gantry',name:'Ceiling Gantry',sub:'Pod deployment and rotation mechanism',icon:'⚙️',color:'#ffd166',tag:'Mechanical',tagColor:'#1a1200',tagBorder:'#BA7517',desc:`<p>The ceiling gantry is a compact ceiling-mounted bracket that houses the sensor pod in its parked position and controls its deployment into the airlock. The pod travels vertically downward on a telescoping shaft, stopping at a height determined by a rapid LIDAR height-check of the crew member below, ensuring a safe clearance above the astronaut's helmet at all times.</p><p>As the pod descends it simultaneously begins rotating, so that air sampling begins across all heights during the descent rather than only after reaching operating position. Once deployed, the pod rotates continuously to scan the full 360° of the suit surface.</p><p>Two independent safety mechanisms prevent the pod from becoming a hazard: a magnetic breakaway coupling allows the pod to be displaced by direct physical contact with minimal force, and a pre-tensioned spring passively retracts the pod toward the ceiling if power is lost — requiring no motor action to achieve a safe state. The system is designed to fail closed, not fail open.</p>`},
-];
-
-const conditions = [
-  {letter:'A',title:'No Anomaly — System Loops Back',color:'#4a6b85',bg:'#132030',trigger:'Particle levels within acceptable bounds, no VOC anomaly',outcome:'No action required — environment is clear',display:'System monitoring — no anomaly detected',next:'Continues monitoring silently',desc:'The normal baseline state. Particle concentration and chemical readings are within acceptable bounds. No alert is issued, no action is required, and the filtration stays at low standby speed. Aether simply resets its window and continues watching. The crew sees nothing because nothing warrants their attention.'},
-  {letter:'B',title:'Elevated Particles But Suit Surface Clean',color:'#1D9E75',bg:'#0a2318',trigger:'Particle spike detected but digital twin scan finds no surface anomaly',outcome:'Suit surface confirmed clean — crew may proceed',display:'Scan complete — no surface anomaly detected',next:'Crew may proceed with normal helmet removal',desc:'Elevated airborne particles were detected on entry, triggering the full surface scan. However, the digital twin found no confirmed anomaly on the suit surface itself. The particles may have been disturbed from a previous event, shaken off on entry, or simply settled without contact. Aether confirms the suit surface is clean and the crew is cleared.'},
-  {letter:'C',title:'Surface Anomaly Found — Not Regolith',color:'#1D9E75',bg:'#0a2318',trigger:'Surface anomaly confirmed by multiple sensors but Raman identifies non-regolith material',outcome:'False alarm confirmed — crew may proceed',display:'Material identified as non-regolith — helmet removal approved',next:'Crew cleared — event logged',desc:'The surface scan found a genuine anomaly — something that differs from the clean baseline — and the Raman spectrometer was deployed. However, the spectral fingerprint did not match lunar regolith minerals. The material is something harmless. This outcome shows the value of chemical verification: surface anomalies are common and do not all require decontamination. Aether distinguishes what matters from what does not.'},
-  {letter:'D',title:'Regolith Confirmed — Response Activates',color:'#A32D2D',bg:'#1a0a0a',trigger:'Raman spectral fingerprint matches lunar regolith mineral signature',outcome:'Alert issued — three simultaneous actions fire',display:'Regolith confirmed — location identified — keep helmet on',next:'Filtration at maximum — POPS monitors continuously — crew follows wipe protocol',desc:'The Raman spectrometer has confirmed the presence of lunar regolith at a specific location on the suit. Three actions fire simultaneously: the crew display shows the confirmed location and instructs the crew to keep the helmet on and address the area per post-EVA protocol; NASA ECLSS is signaled to enhanced mode and mission control is notified; and the POPS begins continuous monitoring of airborne particle levels. The filtration runs at maximum throughout. The system waits for both airborne levels and surface chemistry to clear before issuing any crew clearance.'},
-  {letter:'E',title:'Decontamination Confirmed — Crew Cleared',color:'#00ffc8',bg:'#0a1f0a',trigger:'Airborne levels within acceptable bounds AND Raman re-confirms surface clean',outcome:'Helmet removal approved',display:'Decontamination confirmed — helmet removal approved',next:'Event logged — Aether returns to standby monitoring',desc:'The final outcome requires two independent confirmations to be simultaneously true: airborne particle levels have returned to within acceptable bounds, and the Raman spectrometer has re-fired at the original flagged coordinates and confirmed they are now clean. Neither confirmation alone is sufficient. Clearing the air does not mean the suit surface is clean — dust can be pressed into fabric and remain chemically present even when no longer physically visible. Both must confirm clean before Aether issues crew clearance.'},
-];
-
-// ===== RENDER COMPONENTS =====
-const grid = document.getElementById('components-grid');
-components.forEach(c => {
-  const card = document.createElement('div');
-  card.className = 'component-card';
-  card.style.setProperty('--card-color', c.color);
-  card.innerHTML = `
-    <div class="card-icon" style="background:${c.tagColor};border:1px solid ${c.tagBorder}20">
-      <span style="font-size:18px">${c.icon}</span>
-    </div>
-    <div class="card-title" style="color:${c.color}">${c.name}</div>
-    <div class="card-sub">${c.sub}</div>
-    <span class="card-tag" style="background:${c.tagColor};color:${c.color};border:1px solid ${c.tagBorder}40">${c.tag}</span>
-  `;
-  card.addEventListener('click', () => openModal(c));
-  grid.appendChild(card);
-});
-
-// ===== RENDER CONDITIONS =====
-const condList = document.getElementById('conditions-list');
-conditions.forEach(c => {
-  const el = document.createElement('div');
-  el.style.cssText = `background:${c.bg};border:1px solid ${c.color}33;border-radius:12px;padding:20px;margin-bottom:16px`;
-  el.innerHTML = `
-    <div style="display:flex;align-items:flex-start;gap:16px">
-      <div style="width:40px;height:40px;border-radius:50%;background:${c.color}22;border:1.5px solid ${c.color};display:flex;align-items:center;justify-content:center;flex-shrink:0;font-family:'Space Mono',monospace;font-size:18px;font-weight:700;color:${c.color}">${c.letter}</div>
-      <div style="flex:1">
-        <div style="font-size:15px;font-weight:600;color:${c.color};margin-bottom:8px">${c.title}</div>
-        <div style="font-size:13px;color:#8ab0cc;line-height:1.7;margin-bottom:14px">${c.desc}</div>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
-          ${[['What triggered it',c.trigger],['Outcome',c.outcome],['What crew sees',c.display],['What happens next',c.next]].map(([k,v])=>`
-            <div style="background:rgba(0,0,0,0.2);border-radius:6px;padding:8px 10px">
-              <div style="font-size:10px;color:#4a6b85;text-transform:uppercase;letter-spacing:0.6px;margin-bottom:3px;font-family:'Space Mono',monospace">${k}</div>
-              <div style="font-size:12px;color:#8ab0cc">${v}</div>
-            </div>
-          `).join('')}
-        </div>
-      </div>
-    </div>
-  `;
-  condList.appendChild(el);
-});
-
-// ===== FLOW NODE CLICK =====
-document.querySelectorAll('.flow-node').forEach(el => {
-  el.addEventListener('click', () => {
-    const id = el.dataset.node;
-    const d = flowNodes[id];
-    if (!d) return;
-    document.querySelectorAll('.flow-node').forEach(n => n.classList.remove('selected'));
-    el.classList.add('selected');
-    renderDetail(d);
-  });
-});
-
-function renderDetail(d) {
-  const body = document.getElementById('detail-body');
-  const phaseColors = {'Phase 1':'#1D9E75','Phase 2':'#185FA5','Phase 3':'#534AB7','Condition A':'#4a6b85','Condition B':'#3B6D11','Condition C':'#3B6D11','Condition D':'#A32D2D','Condition E':'#00ffc8','Start':'#4a6b85','Safe Outcome':'#00ffc8'};
-  const pc = phaseColors[d.phase] || '#4a6b85';
-  body.innerHTML = `
-    <div class="detail-phase-tag" style="background:${pc}22;color:${pc};border:1px solid ${pc}44">${d.phase}</div>
-    <div class="detail-title">${d.title}</div>
-    <div class="detail-desc">${d.desc}</div>
-    <div class="progress-section">
-      <div class="progress-label"><span>System progress</span><span style="color:${pc}">${d.progress}%</span></div>
-      <div class="progress-track"><div class="progress-fill" style="width:${d.progress}%;background:${pc}"></div></div>
-    </div>
-  `;
+function resize() {
+  W = canvas.width = window.innerWidth;
+  H = canvas.height = window.innerHeight;
+  canvas.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;';
 }
 
-// ===== MODAL =====
-function openModal(c) {
-  document.getElementById('modal-tag').textContent = c.tag;
-  document.getElementById('modal-tag').style.cssText = `background:${c.tagColor};color:${c.color};border-color:${c.tagBorder}60;margin-bottom:8px;display:inline-block;font-family:'Space Mono',monospace;font-size:10px;padding:3px 10px;border-radius:3px;letter-spacing:0.8px`;
-  document.getElementById('modal-title').textContent = c.name;
-  document.getElementById('modal-visual').style.background = c.tagColor;
-  document.getElementById('modal-visual').innerHTML = `<div style="text-align:center;color:${c.color}"><div style="font-size:48px;margin-bottom:8px">${c.icon}</div><div style="font-family:'Space Mono',monospace;font-size:12px;opacity:0.7">${c.sub}</div></div>`;
-  document.getElementById('modal-desc').innerHTML = c.desc;
-  document.getElementById('modal-specs').innerHTML = '';
-  document.getElementById('modal-overlay').classList.add('open');
-}
-
-document.getElementById('modal-close').addEventListener('click', () => {
-  document.getElementById('modal-overlay').classList.remove('open');
-});
-document.getElementById('modal-overlay').addEventListener('click', e => {
-  if (e.target === document.getElementById('modal-overlay')) {
-    document.getElementById('modal-overlay').classList.remove('open');
+function makeStars() {
+  stars = [];
+  const n = Math.min(Math.floor(W * H / 3200), 300);
+  for (let i = 0; i < n; i++) {
+    stars.push({
+      x: Math.random() * W, y: Math.random() * H,
+      r: Math.random() * 1.4 + 0.15,
+      a: Math.random() * 0.65 + 0.1,
+      sp: Math.random() * 0.0018 + 0.0004,
+      ph: Math.random() * Math.PI * 2
+    });
   }
-});
+}
 
-// ===== TABS =====
-document.querySelectorAll('.tab').forEach(tab => {
-  tab.addEventListener('click', () => {
-    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-    tab.classList.add('active');
-    const id = tab.dataset.tab;
-    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
-    document.getElementById('flow-panel').classList.remove('active');
-    if (id === 'flow') {
-      document.getElementById('flow-panel').classList.add('active');
-    } else {
-      document.getElementById(id + '-panel').classList.add('active');
-    }
+function drawEarth(t) {
+  const er = Math.min(W, H) * 0.26;
+  const ex = -er * 0.25, ey = H + er * 0.12;
+  const g = ctx.createRadialGradient(ex + er*0.28, ey - er*0.38, er*0.04, ex, ey, er);
+  g.addColorStop(0, '#1e72a8');
+  g.addColorStop(0.38, '#0e5278');
+  g.addColorStop(0.72, '#083858');
+  g.addColorStop(1, '#020810');
+  ctx.save();
+  ctx.beginPath(); ctx.arc(ex, ey, er, 0, Math.PI*2);
+  ctx.fillStyle = g; ctx.fill();
+  ctx.globalAlpha = 0.4; ctx.fillStyle = '#1e9050';
+  [[ex+er*0.12, ey-er*0.48, er*0.24, er*0.17, -0.2],
+   [ex+er*0.4, ey-er*0.22, er*0.19, er*0.26, 0.3],
+   [ex-er*0.06, ey-er*0.18, er*0.3, er*0.13, 0.1]].forEach(([x,y,rx,ry,rot])=>{
+    ctx.save(); ctx.translate(x,y); ctx.rotate(rot);
+    ctx.beginPath(); ctx.ellipse(0,0,rx,ry,0,0,Math.PI*2);
+    ctx.fill(); ctx.restore();
   });
-});
+  ctx.globalAlpha = 0.14; ctx.fillStyle = '#cce8ff';
+  [[ex+er*0.22, ey-er*0.58, er*0.4, er*0.06, -0.15],
+   [ex-er*0.08, ey-er*0.28, er*0.28, er*0.055, 0.2]].forEach(([x,y,rx,ry,rot])=>{
+    ctx.save(); ctx.translate(x,y); ctx.rotate(rot);
+    ctx.beginPath(); ctx.ellipse(0,0,rx,ry,0,0,Math.PI*2);
+    ctx.fill(); ctx.restore();
+  });
+  ctx.globalAlpha = 1;
+  const atmo = ctx.createRadialGradient(ex, ey, er*0.9, ex, ey, er*1.12);
+  atmo.addColorStop(0, 'rgba(30,110,200,0)');
+  atmo.addColorStop(0.5, 'rgba(30,110,200,0.15)');
+  atmo.addColorStop(1, 'rgba(30,110,200,0)');
+  ctx.beginPath(); ctx.arc(ex, ey, er*1.12, 0, Math.PI*2);
+  ctx.fillStyle = atmo; ctx.fill();
+  ctx.restore();
+}
+
+function drawMoon(t) {
+  const mr = Math.min(W, H) * 0.075;
+  const cx = W * 0.83, cy = H * 0.14;
+  const mx = cx + Math.cos(t * 0.00024) * mr * 0.65;
+  const my = cy + Math.sin(t * 0.00024) * mr * 0.2;
+  const g = ctx.createRadialGradient(mx - mr*0.3, my - mr*0.3, mr*0.04, mx, my, mr);
+  g.addColorStop(0, '#ccd4de');
+  g.addColorStop(0.45, '#7c8a98');
+  g.addColorStop(1, '#141c28');
+  ctx.save();
+  ctx.beginPath(); ctx.arc(mx, my, mr, 0, Math.PI*2);
+  ctx.fillStyle = g; ctx.fill();
+  ctx.globalAlpha = 0.22; ctx.fillStyle = '#2c3844';
+  [[mx+mr*0.18, my-mr*0.22, mr*0.13],
+   [mx-mr*0.28, my+mr*0.12, mr*0.09],
+   [mx+mr*0.06, my+mr*0.32, mr*0.1],
+   [mx-mr*0.12, my-mr*0.38, mr*0.07]].forEach(([x,y,r])=>{
+    ctx.beginPath(); ctx.arc(x,y,r,0,Math.PI*2); ctx.fill();
+  });
+  ctx.globalAlpha = 1;
+  ctx.restore();
+  return {mx, my, mr};
+}
+
+function drawOrion(t, mx, my, mr) {
+  const angle = t * 0.00048;
+  const orx = mx + Math.cos(angle) * (mr * 2.4);
+  const ory = my + Math.sin(angle) * (mr * 0.75);
+  ctx.save();
+  ctx.translate(orx, ory);
+  ctx.rotate(angle + Math.PI/4);
+  ctx.globalAlpha = 0.8;
+  ctx.fillStyle = '#c8d0e0';
+  ctx.beginPath(); ctx.arc(0, 0, 5.5, 0, Math.PI);
+  ctx.lineTo(-5.5, 3.5); ctx.lineTo(5.5, 3.5); ctx.fill();
+  ctx.fillStyle = '#7888a4'; ctx.fillRect(-4.5, 3.5, 9, 5.5);
+  ctx.fillStyle = '#1a4a88'; ctx.fillRect(-13, 5, 7, 2.5); ctx.fillRect(6, 5, 7, 2.5);
+  ctx.fillStyle = '#1e62cc'; ctx.fillRect(-12, 5.3, 5.5, 1.8); ctx.fillRect(6.5, 5.3, 5.5, 1.8);
+  ctx.globalAlpha = 0.1;
+  const gg = ctx.createRadialGradient(0,3,0,0,3,14);
+  gg.addColorStop(0,'rgba(120,180,255,1)'); gg.addColorStop(1,'rgba(120,180,255,0)');
+  ctx.beginPath(); ctx.arc(0,3,14,0,Math.PI*2); ctx.fillStyle = gg; ctx.fill();
+  ctx.globalAlpha = 1; ctx.restore();
+}
+
+function drawISS(t) {
+  const prog = ((t * 0.000058) % 1 + 1) % 1;
+  const ix = -110 + (W + 240) * prog;
+  const iy = H * 0.28 + Math.sin(t * 0.00016) * H * 0.032;
+  ctx.save(); ctx.translate(ix, iy); ctx.globalAlpha = 0.88;
+  ctx.fillStyle = '#8898aa'; ctx.fillRect(-32, -3, 64, 6);
+  ctx.fillStyle = '#1a4a90';
+  ctx.fillRect(-50, -10, 17, 7); ctx.fillRect(-50, 3, 17, 7);
+  ctx.fillRect(33, -10, 17, 7); ctx.fillRect(33, 3, 17, 7);
+  ctx.fillStyle = '#1e62c8';
+  ctx.fillRect(-48, -9, 13, 5); ctx.fillRect(-48, 4, 13, 5);
+  ctx.fillRect(35, -9, 13, 5); ctx.fillRect(35, 4, 13, 5);
+  ctx.fillStyle = '#aabac6';
+  if(ctx.roundRect){ctx.beginPath();ctx.roundRect(-15,-7,30,14,3);ctx.fill();}
+  else{ctx.fillRect(-15,-7,30,14);}
+  ctx.fillStyle = '#d2dce6';
+  if(ctx.roundRect){ctx.beginPath();ctx.roundRect(-9,-5,18,10,2);ctx.fill();}
+  else{ctx.fillRect(-9,-5,18,10);}
+  ctx.globalAlpha = 0.07;
+  const gg = ctx.createRadialGradient(0,0,0,0,0,24);
+  gg.addColorStop(0,'rgba(120,180,255,1)'); gg.addColorStop(1,'rgba(120,180,255,0)');
+  ctx.beginPath(); ctx.arc(0,0,24,0,Math.PI*2); ctx.fillStyle = gg; ctx.fill();
+  ctx.globalAlpha = 1; ctx.restore();
+}
+
+function drawAstronaut(t) {
+  const ax = W * 0.9;
+  const ay = H * 0.48 + Math.sin(t * 0.00033) * 20;
+  const s = Math.min(W, H) * 0.042;
+  ctx.save(); ctx.translate(ax, ay); ctx.globalAlpha = 0.16;
+  ctx.fillStyle = '#d0e0f0';
+  ctx.beginPath(); ctx.arc(0, -s*1.42, s*0.56, 0, Math.PI*2); ctx.fill();
+  ctx.globalAlpha = 0.07; ctx.fillStyle = '#f0a820';
+  ctx.beginPath(); ctx.arc(s*0.05, -s*1.48, s*0.37, -0.5, Math.PI+0.5); ctx.fill();
+  ctx.globalAlpha = 0.16; ctx.fillStyle = '#d0e0f0';
+  if(ctx.roundRect){ctx.beginPath();ctx.roundRect(-s*0.46,-s*0.88,s*0.92,s*1.32,s*0.18);ctx.fill();}
+  else{ctx.fillRect(-s*0.46,-s*0.88,s*0.92,s*1.32);}
+  ctx.beginPath(); ctx.ellipse(-s*0.72,-s*0.42,s*0.23,s*0.57,-0.2,0,Math.PI*2); ctx.fill();
+  ctx.beginPath(); ctx.ellipse(s*0.72,-s*0.42,s*0.23,s*0.57,0.2,0,Math.PI*2); ctx.fill();
+  ctx.beginPath(); ctx.ellipse(-s*0.26,s*0.72,s*0.23,s*0.57,0.1,0,Math.PI*2); ctx.fill();
+  ctx.beginPath(); ctx.ellipse(s*0.26,s*0.72,s*0.23,s*0.57,-0.1,0,Math.PI*2); ctx.fill();
+  ctx.globalAlpha = 1; ctx.restore();
+}
+
+function draw(ts) {
+  ctx.clearRect(0, 0, W, H);
+  stars.forEach(s => {
+    const a = s.a * (0.45 + 0.55 * Math.sin(ts * s.sp + s.ph));
+    ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI*2);
+    ctx.fillStyle = `rgba(175,212,255,${a})`; ctx.fill();
+  });
+  drawEarth(ts);
+  const moonData = drawMoon(ts);
+  drawOrion(ts, moonData.mx, moonData.my, moonData.mr);
+  drawISS(ts);
+  drawAstronaut(ts);
+  requestAnimationFrame(draw);
+}
+
+resize(); makeStars(); requestAnimationFrame(draw);
+window.addEventListener('resize', () => { resize(); makeStars(); });
+
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('in'); });
+}, { threshold: 0.08 });
+document.querySelectorAll('.fade').forEach(el => io.observe(el));
 </script>
 </body>
 </html>
